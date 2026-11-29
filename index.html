@@ -1199,13 +1199,18 @@
       overflow-y: auto;
     }
 
-    .our-memories-banner {
+    .album-section-wrap {
       width: min(960px, 95vw);
+      margin-bottom: 28px;
+    }
+
+    .our-memories-banner {
+      width: 100%;
       background: linear-gradient(135deg, rgba(255, 215, 0, 0.14), rgba(255, 59, 127, 0.16));
       border: 1.5px solid rgba(255, 215, 0, 0.45);
       border-radius: 18px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
+      padding: 13px 18px;
+      margin-bottom: 16px;
       text-align: center;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
@@ -1219,29 +1224,10 @@
     }
 
     .our-memories-grid {
-      width: min(960px, 95vw);
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .memory-note-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      border-radius: 12px;
-      padding: 8px 11px;
-      font-family: 'Hind Siliguri', sans-serif;
-      text-align: center;
-    }
-
-    .memory-note-text {
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: #fff2f7;
-      white-space: pre-line;
-      word-break: break-word;
     }
 
     @media (max-width: 600px) {
@@ -1553,13 +1539,22 @@
   <section id="screen-our-memories" class="screen">
     <div class="memories-header">
       <h2 class="memories-title">আমাদের সৃতি 💖</h2>
-      <p class="memories-note">৩০/১২/২০২৫ আমাদের কুয়াকাটা</p>
     </div>
 
-    <div id="our-memories-list" class="our-memories-grid"></div>
+    <!-- অ্যালবাম ১: ৩০/১২/২০২৫ আমাদের কুয়াকাটা -->
+    <div class="album-section-wrap">
+      <div class="our-memories-banner">
+        <div class="our-memories-banner-text">৩০/১২/২০২৫ আমাদের কুয়াকাটা</div>
+      </div>
+      <div id="kuakata-memories-list" class="our-memories-grid"></div>
+    </div>
 
-    <div class="our-memories-banner">
-      <div class="our-memories-banner-text">৩০/১২/২০২৫ আমাদের কুয়াকাটা</div>
+    <!-- অ্যালবাম ২: ১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন -->
+    <div class="album-section-wrap">
+      <div class="our-memories-banner">
+        <div class="our-memories-banner-text">১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন</div>
+      </div>
+      <div id="rickshaw-memories-list" class="our-memories-grid"></div>
     </div>
 
     <div class="memories-footer-actions">
@@ -2510,6 +2505,7 @@
         }
       ];
 
+      // ৩০/১২/২০২৫ আমাদের কুয়াকাটা
       const KUAKATA_PHOTO_IDS = [
         "1xkf4Tjqygah0krH0tZXCDMR8ynIsYn1L",
         "1YT_EvMnOzAb22-g-A9oCgaHnWJY2OQrR",
@@ -2571,15 +2567,32 @@
         "1tYNrcS6CMy0mDgr85_WytaJu1i6sepGh"
       ];
 
-      const OUR_MEMORIES = KUAKATA_PHOTO_IDS.map((id, idx) => ({
-        type: "photo",
-        title: `কুয়াকাটা স্মৃতি ${idx + 1}`,
-        fileId: id,
-        memoryNote: "৩০/১২/২০২৫ আমাদের কুয়াকাটা"
-      }));
+      // ১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন
+      const RICKSHAW_PHOTO_IDS = [
+        "1WZ-4NsDB2enfCiWZigGNXUKwapUF0O1O",
+        "1k95NtVWvFdCB5WaHO0wnZ5UyauUvUF88",
+        "1vXIzam7OM0Afh_wKRYiIjJ4CZTnZA-i-",
+        "1SFNT2XgHy4D6oZl4vg9YJY7BQOBxYZ3Y",
+        "174ecKJ2cLU-4wDl8ze5UPBwwjIy1zh3m",
+        "1ihH0_2tUN3pFSk7zmpi01_KXWhxUtRR6",
+        "1QZQamUJ7zK3BhEsa8su_OL65Uh2sPBLI",
+        "1CGKj35FMQbx73z227w8vOmQPyXqlyS4J",
+        "1FD0mExZubuNRjYncTl0bxEOycrOftaD_",
+        "1SnAG7hAHkfn0yB6l2kfZPZ2wVz-HIzYm",
+        "15rpkXcxi7NHrdmTFTbrIQ9IBe8oY-UDX",
+        "1Vu3mnVqUBVnu2HvUKcnOQ8PokidqNyPI",
+        "1hIgQBq1IDiZd3nn-GaGrrJNNImXBIY5f",
+        "1vtWimMyPnV6gJkS3J86HSlB6rGNJF0Ho",
+        "18FL0ZzxFfXq2NcTlIJIFDogtrv06YDWM",
+        "1VuFz4dQ_gGbz-pddRACy-usXoBlYbMCe",
+        "1DenJR4VGOrCwWXsPfqZTzMgv6bnUH7Pm",
+        "1Z-5q3yxOj07lUW6SFOLiI-t6IGlIBw9W",
+        "1RagPM2dGzkl3mINZOM1YbhggoexzmuwP"
+      ];
 
       const oldMeVideoListEl = document.getElementById("old-me-video-list");
-      const ourMemoriesListEl = document.getElementById("our-memories-list");
+      const kuakataMemoriesListEl = document.getElementById("kuakata-memories-list");
+      const rickshawMemoriesListEl = document.getElementById("rickshaw-memories-list");
 
       const btnPuronoAmi = document.getElementById("btn-purono-ami");
       const btnSamneJai = document.getElementById("btn-samne-jai");
@@ -2597,22 +2610,22 @@
         }
       }
 
-      function renderOurMemories() {
-        ourMemoriesListEl.innerHTML = "";
-        OUR_MEMORIES.forEach((item, index) => {
+      function renderPhotoGrid(containerEl, photoIds, altPrefix) {
+        containerEl.innerHTML = "";
+        photoIds.forEach((rawId, index) => {
           const card = document.createElement("div");
           card.className = "video-card";
 
           const frame = document.createElement("div");
           frame.className = "video-frame photo-frame";
 
-          const cleanId = extractDriveId(item.fileId || item.driveLink || "");
+          const cleanId = extractDriveId(rawId);
           const watchUrl = `https://drive.google.com/file/d/${cleanId}/view?usp=sharing`;
           const thumbUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1000`;
 
           const img = document.createElement("img");
           img.src = thumbUrl;
-          img.alt = item.title || `কুয়াকাটা স্মৃতি ${index + 1}`;
+          img.alt = `${altPrefix} ${index + 1}`;
           img.loading = "lazy";
           img.onerror = function () {
             frame.innerHTML = `
@@ -2634,19 +2647,13 @@
           watchBtn.textContent = "🖼 বড় করে ছবি দেখুন";
           card.appendChild(watchBtn);
 
-          const noteBox = document.createElement("div");
-          noteBox.className = "memory-note-box";
-          noteBox.innerHTML = `
-            <div class="memory-note-text">${item.memoryNote || "৩০/১২/২০২৫ আমাদের কুয়াকাটা"}</div>
-          `;
-          card.appendChild(noteBox);
-
-          ourMemoriesListEl.appendChild(card);
+          containerEl.appendChild(card);
         });
       }
 
       renderOldMeVideos();
-      renderOurMemories();
+      renderPhotoGrid(kuakataMemoriesListEl, KUAKATA_PHOTO_IDS, "কুয়াকাটা স্মৃতি");
+      renderPhotoGrid(rickshawMemoriesListEl, RICKSHAW_PHOTO_IDS, "রিক্সা ভ্রমণ স্মৃতি");
 
       function goToNextChoicePage() {
         showScreen(screenNextChoice);
