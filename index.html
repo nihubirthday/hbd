@@ -48,7 +48,8 @@
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.65s ease, visibility 0.65s ease;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .screen.active {
@@ -64,6 +65,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 20px 14px 16px;
+      overflow: hidden;
       background:
         radial-gradient(circle at 50% 35%, rgba(255, 59, 127, 0.14), transparent 60%),
         linear-gradient(165deg, #07040c 0%, #11071a 55%, #050308 100%);
@@ -378,7 +380,7 @@
       background: linear-gradient(135deg, #ff2e79, #ff7b00);
       border: 2px solid rgba(255, 225, 130, 0.75);
       border-radius: 999px;
-      padding: 10px 26px;
+      padding: 10px 28px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(255, 46, 121, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -391,27 +393,10 @@
 
     .btn-preview:active { transform: scale(0.96); }
 
-    .btn-folders-pill {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #ffe8f1;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(255, 215, 0, 0.5);
-      border-radius: 999px;
-      padding: 9px 18px;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-folders-pill:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 215, 0, 0.16);
-    }
-
     /* ==================== SCREEN 2: BOW CHALLENGE & CLIMAX ==================== */
     #screen-climax {
       background: #040207;
+      overflow: hidden;
     }
 
     #climax-rain-canvas {
@@ -780,7 +765,6 @@
       background:
         radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.08), transparent 55%),
         linear-gradient(160deg, #06030a 0%, #100718 55%, #040207 100%);
-      overflow-y: auto;
     }
 
     .letter-stage-box {
@@ -973,8 +957,9 @@
       transform: translateY(-2px) scale(1.04);
     }
 
-    /* ==================== SCREEN 4: CHOICE PAGE ==================== */
-    #screen-choice {
+    /* ==================== SCREEN 4 & SCREEN 6: CENTERED CHOICE SCREENS ==================== */
+    #screen-choice,
+    #screen-next-choice {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -987,11 +972,12 @@
     }
 
     .choice-card {
-      width: min(520px, 94vw);
+      width: min(540px, 94vw);
+      margin: 0 auto;
       background: rgba(255, 255, 255, 0.05);
       border: 1.5px solid rgba(255, 215, 0, 0.35);
       border-radius: 24px;
-      padding: clamp(24px, 5vw, 38px) 20px;
+      padding: clamp(24px, 5vw, 38px) 22px;
       backdrop-filter: blur(10px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
@@ -1008,8 +994,8 @@
       font-family: 'Hind Siliguri', sans-serif;
       font-size: clamp(0.92rem, 2.7vw, 1.08rem);
       color: #ffe8f1;
-      margin-bottom: 26px;
-      line-height: 1.6;
+      margin-bottom: 24px;
+      line-height: 1.65;
     }
 
     .choice-buttons {
@@ -1057,22 +1043,22 @@
       background: rgba(255, 59, 127, 0.35);
     }
 
-    /* ==================== SCREEN 5: LAST YEAR MEMORIES & VIDEOS ==================== */
-    #screen-memories {
+    /* ==================== SCREEN 5 & SCREEN 7: CENTERED VIDEO GRIDS ==================== */
+    #screen-memories,
+    #screen-old-me {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 32px;
+      padding: 24px 16px 36px;
       background:
         radial-gradient(circle at 50% 15%, rgba(255, 215, 0, 0.1), transparent 55%),
         linear-gradient(165deg, #06030a 0%, #12071c 55%, #040207 100%);
-      overflow-y: auto;
     }
 
     .memories-header {
       width: min(960px, 95vw);
+      margin: 0 auto 20px;
       text-align: center;
-      margin-bottom: 16px;
     }
 
     .memories-title {
@@ -1092,10 +1078,11 @@
 
     .video-list {
       width: min(920px, 95vw);
+      margin: 0 auto 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      justify-content: center;
     }
 
     .video-card {
@@ -1156,59 +1143,92 @@
       border-radius: 999px;
       text-decoration: none;
       font-family: 'Hind Siliguri', sans-serif;
-    /* ==================== SCREEN 8: "কুয়াকাটার ছবি" + ২টি অপশন ("আমাদের সৃতি" ও "পরবর্তী পেজ") ==================== */
-    #screen-our-memories {
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-drive-watch:hover {
+      transform: scale(1.03);
+    }
+
+    .memories-footer-actions {
+      width: min(920px, 95vw);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      padding-bottom: 16px;
+    }
+
+    .btn-back-choice {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffeaf2;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1.2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 9px 22px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-back-choice:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ==================== SCREEN 8 ("আমাদের সৃতি" — HEART FOLDERS) & CLOSING OPTIONS ==================== */
+    #screen-our-memories-folders {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 40px;
+      padding: 24px 16px 40px;
       background:
         radial-gradient(circle at 50% 12%, rgba(255, 215, 0, 0.14), transparent 55%),
         linear-gradient(165deg, #06030a 0%, #150721 55%, #040207 100%);
-      overflow-y: auto;
     }
 
-    #screen-our-memories-folders,
-    #screen-next-final {
+    #screen-closing-section {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 40px;
-      background:
-        radial-gradient(circle at 50% 14%, rgba(255, 59, 127, 0.14), transparent 55%),
-        linear-gradient(165deg, #06030a 0%, #150721 55%, #040207 100%);
-      overflow-y: auto;
-    }
-
-    #screen-next-final {
       justify-content: center;
+      padding: 24px 16px 40px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 59, 127, 0.15), transparent 58%),
+        linear-gradient(160deg, #06030b 0%, #160722 55%, #050208 100%);
       text-align: center;
     }
 
-    .kuakata-bottom-options-box {
-      width: min(640px, 95vw);
-      margin: 26px auto 12px;
+    .closing-options-card {
+      width: min(580px, 94vw);
+      margin: 0 auto;
       background: rgba(255, 255, 255, 0.05);
-      border: 1.5px solid rgba(255, 215, 0, 0.35);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(255, 215, 0, 0.38);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 38px) 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68);
     }
 
-    .kuakata-options-row {
+    .closing-options-row {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
+      margin-top: 8px;
     }
 
     .memory-option-group {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .memory-warning-hint {
@@ -1216,18 +1236,20 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: #ff9ebb;
-      background: rgba(255, 46, 121, 0.14);
-      border: 1px solid rgba(255, 133, 179, 0.38);
+      background: rgba(255, 46, 121, 0.16);
+      border: 1px solid rgba(255, 133, 179, 0.42);
       border-radius: 999px;
-      padding: 3px 12px;
+      padding: 4px 12px;
+      line-height: 1.35;
     }
 
     .heart-folders-grid {
       width: min(1020px, 95vw);
+      margin: 0 auto 26px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 22px;
-      margin-bottom: 28px;
+      justify-content: center;
     }
 
     .heart-folder-card {
@@ -1251,7 +1273,7 @@
 
     .heart-folder-title-above {
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: clamp(1rem, 2.6vw, 1.16rem);
+      font-size: clamp(0.98rem, 2.5vw, 1.14rem);
       font-weight: 700;
       color: #ffd700;
       text-align: center;
@@ -1265,8 +1287,8 @@
 
     .heart-shape-folder-btn {
       position: relative;
-      width: 148px;
-      height: 138px;
+      width: 144px;
+      height: 134px;
       background: transparent;
       border: none;
       cursor: pointer;
@@ -1297,19 +1319,19 @@
       position: relative;
       z-index: 2;
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #fff9e6;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
       transform: translateY(-4px);
       text-align: center;
       line-height: 1.25;
-      padding: 0 14px;
+      padding: 0 12px;
     }
 
     .album-section-wrap {
       width: min(980px, 95vw);
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
     }
 
     .our-memories-banner {
@@ -1336,6 +1358,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
+      justify-content: center;
     }
 
     /* Fullscreen Lightbox for Photo Zoom */
@@ -1357,8 +1380,8 @@
     }
 
     .photo-lightbox-img {
-      max-width: 94vw;
-      max-height: 78dvh;
+      max-width: 92vw;
+      max-height: 76dvh;
       border-radius: 16px;
       border: 2px solid rgba(255, 215, 0, 0.6);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
@@ -1399,7 +1422,7 @@
 </head>
 <body>
 
-  <!-- ==================== SCREEN 1: COUNTDOWN ==================== -->
+  <!-- ==================== SCREEN 1: COUNTDOWN (SURPRISE MODE) ==================== -->
   <section id="screen-countdown" class="screen active">
     <canvas id="heart-rain-canvas"></canvas>
 
@@ -1496,7 +1519,6 @@
 
     <div class="bottom-action-bar">
       <button id="btn-kaj-dekhi" class="btn-preview" type="button">কাজ দেখি</button>
-      <button id="btn-open-heart-folders" class="btn-folders-pill" type="button">💖 স্মৃতি ফোল্ডার</button>
     </div>
   </section>
 
@@ -1646,12 +1668,10 @@
   <section id="screen-next-choice" class="screen">
     <div class="choice-card">
       <h2 class="choice-title">কোনদিকে যেতে চাও?</h2>
-      <p class="choice-sub">"পুরনো আমি"-এর ৪টি ভিডিও দেখতে পারো, অথবা "সামনে যাই" দিয়ে "আমাদের সৃতি"-তে যেতে পারো।</p>
+      <p class="choice-sub">"পুরনো আমি"-এর ৪টি ভিডিও দেখতে পারো, অথবা "সামনে যাই" দিয়ে পরবর্তী অংশে যেতে পারো।</p>
       <div class="choice-buttons">
         <button id="btn-purono-ami" class="btn-choice-memory" type="button">পুরনো আমি</button>
         <button id="btn-samne-jai" class="btn-choice-skip" type="button">সামনে যাই</button>
-      </div>
-      <div style="margin-top:16px;">
         <button id="btn-back-from-next-choice" class="btn-back-choice" type="button">পেছনে যাও</button>
       </div>
     </div>
@@ -1672,50 +1692,47 @@
     </div>
   </section>
 
-  <!-- ==================== SCREEN 8: একদম শেষে কুয়াকাটার ছবি + ২টি অপশন ("আমাদের সৃতি" ও "পরবর্তী পেজ") ==================== -->
-  <section id="screen-our-memories" class="screen">
-    <div class="album-section-wrap">
-      <div class="our-memories-banner">
-        <div class="our-memories-banner-text">৩০/১২/২০২৫ আমাদের কুয়াকাটা</div>
-      </div>
-      <div id="kuakata-memories-list" class="our-memories-grid"></div>
-    </div>
+  <!-- ==================== CLOSING SECTION: "আমাদের সৃতি" vs "পরবর্তী পেজ" ==================== -->
+  <section id="screen-closing-section" class="screen">
+    <div class="closing-options-card">
+      <h2 class="choice-title">শেষের সিদ্ধান্ত</h2>
+      <p class="choice-sub">নিচের দুটি অপশন থেকে বেছে নাও।</p>
 
-    <div class="kuakata-bottom-options-box">
-      <div class="kuakata-options-row">
+      <div class="closing-options-row">
         <div class="memory-option-group">
           <span class="memory-warning-hint">না খোলাই ভালো । স্কিপ করে পরবর্তী পেজে যাও</span>
           <button id="btn-open-amader-sriti" class="btn-choice-skip" type="button">আমাদের সৃতি</button>
         </div>
 
         <div class="memory-option-group">
-          <button id="btn-go-next-page-from-kuakata" class="btn-cholo-samne" type="button">পরবর্তী পেজ</button>
+          <button id="btn-go-next-page" class="btn-cholo-samne" type="button">পরবর্তী পেজ</button>
         </div>
       </div>
 
-      <div class="memories-footer-actions" style="margin-top:18px; padding-bottom:0;">
-        <button id="btn-our-memories-back" class="btn-back-choice" type="button">পেছনে যাও</button>
+      <div class="memories-footer-actions" style="margin-top:24px; padding-bottom:0;">
+        <button id="btn-closing-back" class="btn-back-choice" type="button">পেছনে যাও</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SCREEN 9: "আমাদের সৃতি" (সব ফোল্ডার, ছবি ও ভিডিও) ==================== -->
+  <!-- ==================== SCREEN 8: "আমাদের সৃতি" (8 HEART-SHAPED FOLDERS) ==================== -->
   <section id="screen-our-memories-folders" class="screen">
     <div class="memories-header">
       <h2 class="memories-title">আমাদের সৃতি 💖</h2>
+      <p class="memories-note">যেকোনো লাভ বাটনে চাপ দিলে সেই ফোল্ডারের ছবি ও ভিডিও দেখা যাবে</p>
     </div>
 
-    <!-- ভিউ ১: সবগুলো আলাদা আলাদা লাভ শেপ ফোল্ডার বক্স -->
+    <!-- Overview: All 8 Heart-Shaped Folder Buttons with Titles Above Each Heart -->
     <div id="heart-folders-overview" style="width:100%; display:flex; flex-direction:column; align-items:center;">
       <div id="heart-folders-grid" class="heart-folders-grid"></div>
 
       <div class="memories-footer-actions">
-        <button id="btn-folders-back-to-kuakata" class="btn-back-choice" type="button">পেছনে যাও</button>
+        <button id="btn-folders-back-to-closing" class="btn-back-choice" type="button">পেছনে যাও</button>
         <button id="btn-folders-to-next-page" class="btn-cholo-samne" type="button">পরবর্তী পেজ</button>
       </div>
     </div>
 
-    <!-- ভিউ ২: নির্দিষ্ট লাভ ফোল্ডারে চাপ দিলে শুধুমাত্র সেই ফোল্ডারের ছবি ও ভিডিও এবং নিচে "পিছনে যাও" বাটন -->
+    <!-- Folder Detail View: Only photos/media of selected folder + ONLY "পিছনে যাও" button at bottom -->
     <div id="heart-folder-detail-view" class="album-section-wrap" style="display:none;">
       <div class="our-memories-banner">
         <div id="active-folder-title" class="our-memories-banner-text"></div>
@@ -1723,17 +1740,17 @@
 
       <div id="active-folder-photos-grid" class="our-memories-grid"></div>
 
-      <div class="memories-footer-actions" style="margin-top:24px;">
+      <div class="memories-footer-actions" style="margin-top:26px;">
         <button id="btn-folder-detail-back" class="btn-cholo-samne" type="button">পিছনে যাও</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SCREEN 10: পরবর্তী পেজ ==================== -->
-  <section id="screen-next-final" class="screen">
+  <!-- ==================== FINAL NEXT PAGE ==================== -->
+  <section id="screen-next-final" class="screen" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px; background: radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.14), transparent 58%), linear-gradient(160deg, #06030b 0%, #160722 55%, #050208 100%); text-align:center;">
     <div class="choice-card">
       <h2 class="choice-title">পরবর্তী পেজ ✨</h2>
-      <p class="choice-sub">ভালোবাসা ও শুভকামনা সবসময় তোমার সাথে থাকুক, প্রিয় নিহু। 💖</p>
+      <p class="choice-sub">শুভ জন্মদিন প্রিয় নিহু। তোমার আগামীর প্রতিটি দিন হোক আনন্দে ও শান্তিতে ভরা। 💖</p>
       <div class="choice-buttons">
         <button id="btn-final-back" class="btn-choice-skip" type="button">পেছনে যাও</button>
         <button id="btn-restart-from-start" class="btn-choice-memory" type="button">শুরুতে ফিরে যাও</button>
@@ -1746,10 +1763,10 @@
     <img id="photo-lightbox-img" class="photo-lightbox-img" src="" alt="স্মৃতির ছবি" />
     <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
       <a id="photo-lightbox-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-drive-watch">
-        🔗 ড্রাইভে খুলুন
+        ড্রাইভে দেখুন
       </a>
       <button id="btn-close-photo-lightbox" type="button" class="btn-back-choice">
-        বন্ধ করুন ✕
+        বন্ধ করুন
       </button>
     </div>
   </div>
@@ -1763,7 +1780,7 @@
       const screenMemories = document.getElementById("screen-memories");
       const screenNextChoice = document.getElementById("screen-next-choice");
       const screenOldMe = document.getElementById("screen-old-me");
-      const screenOurMemories = document.getElementById("screen-our-memories");
+      const screenClosingSection = document.getElementById("screen-closing-section");
       const screenOurMemoriesFolders = document.getElementById("screen-our-memories-folders");
       const screenNextFinal = document.getElementById("screen-next-final");
 
@@ -1775,7 +1792,7 @@
         screenMemories,
         screenNextChoice,
         screenOldMe,
-        screenOurMemories,
+        screenClosingSection,
         screenOurMemoriesFolders,
         screenNextFinal
       ];
@@ -1783,6 +1800,7 @@
       function showScreen(targetScreen) {
         allScreens.forEach((sc) => {
           sc.classList.toggle("active", sc === targetScreen);
+          sc.scrollTop = 0;
         });
       }
 
@@ -1796,6 +1814,7 @@
         status: document.getElementById("cd-status")
       };
       const prevVals = { days: "", hours: "", mins: "", secs: "" };
+      let countdownCompletedAutoEntered = false;
 
       function setDigit(el, key, valStr) {
         if (!el) return;
@@ -1808,6 +1827,11 @@
         }
       }
 
+      function enterSurpriseClimax() {
+        resetClimaxState();
+        showScreen(screenClimax);
+      }
+
       function updateCountdown() {
         const now = Date.now();
         const diff = targetDate - now;
@@ -1818,6 +1842,15 @@
           setDigit(els.mins, "mins", "00");
           setDigit(els.secs, "secs", "00");
           if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
+
+          if (!countdownCompletedAutoEntered && screenCountdown.classList.contains("active")) {
+            countdownCompletedAutoEntered = true;
+            setTimeout(() => {
+              if (screenCountdown.classList.contains("active")) {
+                enterSurpriseClimax();
+              }
+            }, 900);
+          }
           return;
         }
 
@@ -2459,8 +2492,7 @@
       }
 
       btnKajDekhi.addEventListener("click", () => {
-        resetClimaxState();
-        showScreen(screenClimax);
+        enterSurpriseClimax();
       });
 
       /* ---------------- 4. ENVELOPE -> UNFOLD PAPER -> HANDWRITING BANGLA ---------------- */
@@ -2591,7 +2623,6 @@
 
         if (cleanId) {
           const previewUrl = `https://drive.google.com/file/d/${cleanId}/preview`;
-          const watchUrl = `https://drive.google.com/file/d/${cleanId}/view?usp=sharing`;
           frame.innerHTML = `
             <iframe
               src="${previewUrl}"
@@ -2605,14 +2636,6 @@
           cap.className = "video-caption";
           cap.textContent = item.title || fallbackTitle;
           card.appendChild(cap);
-
-          const watchBtn = document.createElement("a");
-          watchBtn.className = "btn-drive-watch";
-          watchBtn.href = watchUrl;
-          watchBtn.target = "_blank";
-          watchBtn.rel = "noopener noreferrer";
-          watchBtn.textContent = "▶ ভিডিও প্লে করুন";
-          card.appendChild(watchBtn);
           return card;
         }
 
@@ -2626,8 +2649,7 @@
         } else {
           frame.innerHTML = `
             <div style="color:#ffccd9;font-family:'Hind Siliguri',sans-serif;font-size:0.86rem;">
-              <strong>ভিডিও স্লট খালি</strong><br/>
-              <span>লিংক বা fileId বসালে এখানে ভিডিও আসবে</span>
+              <strong>ভিডিও স্লট খালি</strong>
             </div>
           `;
         }
@@ -2643,18 +2665,9 @@
       }
 
       const MEMORY_VIDEOS = [
-        {
-          title: "স্মৃতি ১",
-          fileId: "1_3i3qlO5VCm92d01qYvusdOhpO2uvP2W"
-        },
-        {
-          title: "স্মৃতি ২",
-          fileId: "1Bi7H3xCIhumAhwnvHYik84qrluc2FKKv"
-        },
-        {
-          title: "স্মৃতি ৩",
-          fileId: "1ZlAhA0q56NPg_hj_Vgo5inQd_mNUr5uu"
-        }
+        { title: "স্মৃতি ১", fileId: "1_3i3qlO5VCm92d01qYvusdOhpO2uvP2W" },
+        { title: "স্মৃতি ২", fileId: "1Bi7H3xCIhumAhwnvHYik84qrluc2FKKv" },
+        { title: "স্মৃতি ৩", fileId: "1ZlAhA0q56NPg_hj_Vgo5inQd_mNUr5uu" }
       ];
 
       const videoListEl = document.getElementById("video-list");
@@ -2680,27 +2693,14 @@
         showScreen(screenChoice);
       });
 
-      /* ---------------- 6, 7 & 8. "পুরনো আমি", "সামনে যাই" & "আমাদের সৃতি" ---------------- */
+      /* ---------------- 6, 7 & 8. "পুরনো আমি", CLOSING OPTIONS & 8 HEART FOLDERS ---------------- */
       const OLD_ME_VIDEOS = [
-        {
-          title: "পুরনো আমি ১",
-          fileId: "13ej1KhWM02sFnsmAnWoIyA-IZG7LgGV6"
-        },
-        {
-          title: "পুরনো আমি ২",
-          fileId: "1LMRTrXcTuWHmUNgEIZGAuganDco_-U50"
-        },
-        {
-          title: "পুরনো আমি ৩",
-          fileId: "1PnDb-pygX-ok9mb8iG9GzQKP7oNhEBrX"
-        },
-        {
-          title: "পুরনো আমি ৪",
-          fileId: "1V1LZO9aIblqlP5WBbXAo_-cRfxf8f7PK"
-        }
+        { title: "পুরনো আমি ১", fileId: "13ej1KhWM02sFnsmAnWoIyA-IZG7LgGV6" },
+        { title: "পুরনো আমি ২", fileId: "1LMRTrXcTuWHmUNgEIZGAuganDco_-U50" },
+        { title: "পুরনো আমি ৩", fileId: "1PnDb-pygX-ok9mb8iG9GzQKP7oNhEBrX" },
+        { title: "পুরনো আমি ৪", fileId: "1V1LZO9aIblqlP5WBbXAo_-cRfxf8f7PK" }
       ];
 
-      // ৩০/১২/২০২৫ আমাদের কুয়াকাটা
       const KUAKATA_PHOTO_IDS = [
         "1xkf4Tjqygah0krH0tZXCDMR8ynIsYn1L",
         "1YT_EvMnOzAb22-g-A9oCgaHnWJY2OQrR",
@@ -2762,7 +2762,6 @@
         "1tYNrcS6CMy0mDgr85_WytaJu1i6sepGh"
       ];
 
-      // ১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন (all 19 photos)
       const RICKSHAW_PHOTO_IDS = [
         "1WZ-4NsDB2enfCiWZigGNXUKwapUF0O1O",
         "1k95NtVWvFdCB5WaHO0wnZ5UyauUvUF88",
@@ -2785,7 +2784,6 @@
         "1RagPM2dGzkl3mINZOM1YbhggoexzmuwP"
       ];
 
-      // ১৭/১২/২৫- আমাদের হ্যাং আউট(তোমায় প্রথম চুরি কিনে পরিয়ে দেয়া)
       const HANGOUT_BANGLES_PHOTO_IDS = [
         "1UCmXneEjMhE0VrgB4gakWEDKGzqvn4Cd",
         "17AuUmNb80eqXZ4fGWYjoTIqIVvLTMVlp",
@@ -2794,7 +2792,6 @@
         "1i5H0P4HDyy4XNnwgxSUXtAh5kLLSQX2E"
       ];
 
-      // ২৬/০৩/২৫ - আমাদের নবান্ন ভ্রমন
       const NABANNA_PHOTO_IDS = [
         "1Rzys-iXJ8E8dgit3-8qg05msTIUve5f5",
         "1Pl3RQzv7GgflRoBj2hr9ZiOzy6cpZk6h",
@@ -2803,14 +2800,12 @@
         "1umDzRpo4xfMGDMo-Xdn3qQNN_WZnRIF1"
       ];
 
-      // সাধারন দিনের অসাধারন সৃতিসমূহ
       const ORDINARY_SPECIAL_PHOTO_IDS = [
         "19sbzo9ujTKVK4fr4ex56ywMPT37Gjoqt",
         "1iKxqiAikvbeVsZJmTseXY2EJqV2sw2jD",
         "1GWJSlSLb5RNRYLJn2B0PsdxdLSf7oGwh"
       ];
 
-      // ঈদের আগের মেহেন্দি ডে
       const MEHENDI_DAY_PHOTO_IDS = [
         "1atmCQKgy8AqnwRlYxBgQrrRtad6zpz7r",
         "153-i5SYrknNJqhdjdKCb4JABhXNsqKO_",
@@ -2819,7 +2814,6 @@
         "1fYXwIhmg9QQjdWBC6HmLXbzk-K7vxDD6"
       ];
 
-      // এক রানীর চিত্রগ্রাফি
       const QUEEN_PHOTOGRAPHY_IDS = [
         "1-Cb5J6xTSfQoX5-DP277JcO-oyyRZaUQ",
         "1xI2PwDGJvKTSy9gXC7EY8glGWB9bPNCU",
@@ -2864,7 +2858,6 @@
         "11tyuTI54m1mg2X5p04qeoavXf8KlI_OI"
       ];
 
-      // আমার প্রিয় ফুল
       const MY_FAVORITE_FLOWER_IDS = [
         "1DJER00wYaRSvz-oUlv3F5OqVQO1NjyZd",
         "1Vw2yAB1UEBcV6uI79uSdEfgdcgpYnQ24",
@@ -2917,7 +2910,14 @@
         "16fpBeYtVCwLyLnZJJTaHdfTPBRLjjg8h"
       ];
 
+      // All 8 memory albums as individual heart-shaped folders
       const MEMORY_HEART_FOLDERS = [
+        {
+          id: "kuakata",
+          title: "৩০/১২/২০২৫ আমাদের কুয়াকাটা",
+          photoIds: KUAKATA_PHOTO_IDS,
+          videoIds: []
+        },
         {
           id: "rickshaw",
           title: "১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন",
@@ -2966,7 +2966,6 @@
       ];
 
       const oldMeVideoListEl = document.getElementById("old-me-video-list");
-      const kuakataMemoriesListEl = document.getElementById("kuakata-memories-list");
       const heartFoldersOverviewEl = document.getElementById("heart-folders-overview");
       const heartFoldersGridEl = document.getElementById("heart-folders-grid");
       const heartFolderDetailViewEl = document.getElementById("heart-folder-detail-view");
@@ -2984,10 +2983,10 @@
       const btnBackFromNextChoice = document.getElementById("btn-back-from-next-choice");
       const btnOldMeBack = document.getElementById("btn-old-me-back");
       const btnOldMeForward = document.getElementById("btn-old-me-forward");
-      const btnOurMemoriesBack = document.getElementById("btn-our-memories-back");
+      const btnClosingBack = document.getElementById("btn-closing-back");
       const btnOpenAmaderSriti = document.getElementById("btn-open-amader-sriti");
-      const btnGoNextPageFromKuakata = document.getElementById("btn-go-next-page-from-kuakata");
-      const btnFoldersBackToKuakata = document.getElementById("btn-folders-back-to-kuakata");
+      const btnGoNextPage = document.getElementById("btn-go-next-page");
+      const btnFoldersBackToClosing = document.getElementById("btn-folders-back-to-closing");
       const btnFoldersToNextPage = document.getElementById("btn-folders-to-next-page");
       const btnFinalBack = document.getElementById("btn-final-back");
       const btnRestartFromStart = document.getElementById("btn-restart-from-start");
@@ -3018,8 +3017,8 @@
         }
       });
 
-      // Render photos (and optional videos) inside a gallery without any notes below photos
-      function renderPhotoGrid(containerEl, photoIds, altPrefix, videoIds = []) {
+      // Render folder gallery with no individual captions/notes under photos
+      function renderFolderMediaGrid(containerEl, photoIds, altPrefix, videoIds = []) {
         containerEl.innerHTML = "";
         photoIds.forEach((rawId, index) => {
           const card = document.createElement("div");
@@ -3052,19 +3051,6 @@
           });
 
           card.appendChild(frame);
-
-          const watchBtn = document.createElement("button");
-          watchBtn.type = "button";
-          watchBtn.className = "btn-drive-watch";
-          watchBtn.style.width = "100%";
-          watchBtn.style.border = "none";
-          watchBtn.style.cursor = "pointer";
-          watchBtn.textContent = "🖼 বড় করে ছবি দেখুন";
-          watchBtn.addEventListener("click", () => {
-            openPhotoLightbox(thumbUrl, watchUrl);
-          });
-          card.appendChild(watchBtn);
-
           containerEl.appendChild(card);
         });
 
@@ -3085,7 +3071,7 @@
       function openHeartFolder(folder) {
         heartFoldersOverviewEl.style.display = "none";
         activeFolderTitleEl.textContent = folder.title;
-        renderPhotoGrid(activeFolderPhotosGridEl, folder.photoIds, folder.title, folder.videoIds);
+        renderFolderMediaGrid(activeFolderPhotosGridEl, folder.photoIds, folder.title, folder.videoIds);
         heartFolderDetailViewEl.style.display = "block";
         screenOurMemoriesFolders.scrollTop = 0;
       }
@@ -3140,7 +3126,6 @@
       }
 
       renderOldMeVideos();
-      renderPhotoGrid(kuakataMemoriesListEl, KUAKATA_PHOTO_IDS, "কুয়াকাটা");
       renderHeartFoldersGrid();
 
       btnFolderDetailBack.addEventListener("click", showHeartFoldersOverview);
@@ -3164,15 +3149,14 @@
         showScreen(screenNextChoice);
       });
 
-      function openKuakataEndScreen() {
-        screenOurMemories.scrollTop = 0;
-        showScreen(screenOurMemories);
+      function openClosingSection() {
+        showScreen(screenClosingSection);
       }
 
-      btnSamneJai.addEventListener("click", openKuakataEndScreen);
-      btnOldMeForward.addEventListener("click", openKuakataEndScreen);
+      btnSamneJai.addEventListener("click", openClosingSection);
+      btnOldMeForward.addEventListener("click", openClosingSection);
 
-      btnOurMemoriesBack.addEventListener("click", () => {
+      btnClosingBack.addEventListener("click", () => {
         showScreen(screenNextChoice);
       });
 
@@ -3181,13 +3165,13 @@
         showScreen(screenOurMemoriesFolders);
       });
 
-      btnGoNextPageFromKuakata.addEventListener("click", () => {
+      btnGoNextPage.addEventListener("click", () => {
         showScreen(screenNextFinal);
       });
 
-      btnFoldersBackToKuakata.addEventListener("click", () => {
+      btnFoldersBackToClosing.addEventListener("click", () => {
         showHeartFoldersOverview();
-        openKuakataEndScreen();
+        openClosingSection();
       });
 
       btnFoldersToNextPage.addEventListener("click", () => {
@@ -3196,22 +3180,13 @@
       });
 
       btnFinalBack.addEventListener("click", () => {
-        openKuakataEndScreen();
+        openClosingSection();
       });
 
       btnRestartFromStart.addEventListener("click", () => {
         showHeartFoldersOverview();
         showScreen(screenCountdown);
       });
-
-      /* ---------------- 9. QUICK JUMP TO HEART FOLDERS ---------------- */
-      const btnOpenHeartFolders = document.getElementById("btn-open-heart-folders");
-      if (btnOpenHeartFolders) {
-        btnOpenHeartFolders.addEventListener("click", () => {
-          showHeartFoldersOverview();
-          showScreen(screenOurMemoriesFolders);
-        });
-      }
     })();
   </script>
 </body>
