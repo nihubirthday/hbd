@@ -1963,7 +1963,7 @@
     </div>
 
     <div class="bottom-action-bar">
-     <button id="btn-preview" class="btn-preview" type="button">কাজ দেখি</button>
+     <button id="btn-preview" class="btn-preview" type="button" style="display: none;">কাজ দেখি</button>
     </div>
   </section>
 
@@ -2334,20 +2334,17 @@
         });
       }
 const btnPreviewAction = document.getElementById("btn-preview");
+      const UNLOCK_TEXT = "শুরু করি চলোওওওওওওওও...";
 
-if (btnPreviewAction) {
-  btnPreviewAction.addEventListener("click", () => {
-    try {
-      if (typeof resetClimaxState === "function") {
-        resetClimaxState();
+      function syncCountdownActionButton(isUnlocked) {
+        if (!btnPreviewAction) return;
+        if (isUnlocked) {
+          btnPreviewAction.style.display = "inline-flex";
+          btnPreviewAction.textContent = UNLOCK_TEXT;
+        } else {
+          btnPreviewAction.style.display = "none";
+        }
       }
-    } catch (e) {}
-
-    if (typeof screenClimax !== "undefined" && screenClimax && typeof showScreen === "function") {
-      showScreen(screenClimax);
-    }
-  });
-}
       /* ---------------- 1. COUNTDOWN & HEART RAIN ---------------- */
       const targetDate = new Date(2026, 11, 1, 0, 0, 0, 0).getTime();
       const els = {
@@ -2376,54 +2373,29 @@ if (btnPreviewAction) {
         showScreen(screenClimax);
       }
 
-      function enterSurpriseClimax() {
-        resetClimaxState();
-        showScreen(screenClimax);
-      }
-let autoMovedToClimax = false;
-
-      function goToClimaxSafely() {
-        try {
-          if (typeof resetClimaxState === "function") {
-            resetClimaxState();
-          }
-        } catch (e) {}
-
-        if (typeof screenClimax !== "undefined" && screenClimax && typeof showScreen === "function") {
-          showScreen(screenClimax);
-        }
-      }
-
-      if (btnPreviewAction) {
-        btnPreviewAction.addEventListener("click", () => {
-          goToClimaxSafely();
-        });
-      }
-
-      function updateCountdown() {
-        // ... তোমার ২য় কোড (if (diff <= 0) অংশ) এখানে আছে ...
-            }
       function updateCountdown() {
         const now = Date.now();
         const diff = targetDate - now;
 
         if (diff <= 0) {
-        if (diff <= 0) {
+          syncCountdownActionButton(true);
           setDigit(els.days, "days", "00");
           setDigit(els.hours, "hours", "00");
           setDigit(els.mins, "mins", "00");
           setDigit(els.secs, "secs", "00");
-          if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
+          if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
 
-          if (!autoMovedToClimax) {
-            autoMovedToClimax = true;
+          if (!countdownCompletedAutoEntered && screenCountdown.classList.contains("active")) {
+            countdownCompletedAutoEntered = true;
             setTimeout(() => {
-              goToClimaxSafely();
-            }, 600);
+              if (screenCountdown.classList.contains("active")) {
+                enterSurpriseClimax();
+              }
+            }, 900);
           }
           return;
         }
-
+syncCountdownActionButton(false);
         const totalSecs = Math.floor(diff / 1000);
         const days = Math.floor(totalSecs / 86400);
         const hours = Math.floor((totalSecs % 86400) / 3600);
@@ -2438,22 +2410,7 @@ let autoMovedToClimax = false;
 
       updateCountdown();
       setInterval(updateCountdown, 500);
-setTimeout(() => {
-        try {
-          if (typeof resetClimaxState === "function") {
-            resetClimaxState();
-          }
-        } catch (e) {}
 
-        try {
-          if (typeof showScreen === "function" && typeof screenClimax !== "undefined" && screenClimax) {
-            showScreen(screenClimax);
-          } else if (typeof screenClimax !== "undefined" && screenClimax) {
-            document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
-            screenClimax.classList.add("active");
-          }
-        } catch (e) {}
-      }, 1000);
       function drawHeartPath(ctx, x, y, size, rot) {
         ctx.save();
         ctx.translate(x, y);
@@ -2608,18 +2565,7 @@ setTimeout(() => {
       const letterBalloonsStage = document.getElementById("letter-balloons-stage");
       const letsForwardWrap = document.getElementById("lets-forward-wrap");
       const btnLetsForward = document.getElementById("btn-lets-forward");
-const letsForwardWrap = document.getElementById("lets-forward-wrap");
-      const btnLetsForward = document.getElementById("btn-lets-forward");
 
-      if (btnLetsForward) {
-        btnLetsForward.addEventListener("click", () => {
-          if (typeof screenLetter !== "undefined" && screenLetter) {
-            showScreen(screenLetter);
-          }
-        });
-      }
-
-      const climaxCanvas = document.getElementById("climax-canvas");
       const climaxCanvas = document.getElementById("climax-canvas");
       const climaxCtx = climaxCanvas.getContext("2d");
 
@@ -3913,72 +3859,6 @@ const letsForwardWrap = document.getElementById("lets-forward-wrap");
           showScreen(screenGrandFinale);
         });
       }
-    })();
-  </script>
-
-  <script>
-    setTimeout(function () {
-      var screens = document.querySelectorAll(".screen");
-      var climax = document.getElementById("screen-climax");
-      if (climax && screens.length > 0) {
-        screens.forEach(function (sc) {
-          sc.classList.remove("active");
-        });
-        climax.classList.add("active");
-        climax.scrollTop = 0;
-      }
-    }, 1200);
-  </script>
-
-  <script>
-    (function () {
-      function fixSecondPageArrow() {
-        var climax = document.getElementById("screen-climax");
-        if (!climax) return;
-
-        var targets = climax.querySelectorAll(
-          "[id*='arrow'], [class*='arrow'], [id*='next'], [class*='next'], button"
-        );
-
-        targets.forEach(function (el) {
-          el.style.pointerEvents = "auto";
-          el.style.cursor = "pointer";
-
-          if (!el.style.animation || el.style.animation === "none") {
-            el.style.transition = "transform 0.3s ease";
-          }
-
-          if (!el.dataset.arrowBound) {
-            el.dataset.arrowBound = "true";
-            el.addEventListener("click", function (e) {
-              e.preventDefault();
-              e.stopPropagation();
-
-              if (typeof enterSurpriseClimax === "function") {
-                try { enterSurpriseClimax(); } catch (err) {}
-              }
-
-              var allScreens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
-              var idx = allScreens.indexOf(climax);
-              var nextScreen = idx >= 0 && allScreens[idx + 1] ? allScreens[idx + 1] : null;
-
-              if (nextScreen && typeof showScreen === "function") {
-                showScreen(nextScreen);
-              } else if (nextScreen) {
-                allScreens.forEach(function (s) {
-                  s.classList.remove("active");
-                  if (s !== nextScreen) s.style.display = "none";
-                });
-                nextScreen.classList.add("active");
-                nextScreen.style.display = "block";
-              }
-            });
-          }
-        });
-      }
-
-      setTimeout(fixSecondPageArrow, 500);
-      setInterval(fixSecondPageArrow, 1500);
     })();
   </script>
 </body>
