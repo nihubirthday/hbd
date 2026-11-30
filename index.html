@@ -2922,9 +2922,9 @@
           id: "rickshaw",
           title: "১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন",
           photoIds: RICKSHAW_PHOTO_IDS,
-          videoIds: [
-            "1A28d6404L0M6u3lN78d2tP6-B9kL3W9v",
-            "1B39e7515M1N7v4mO89e3uQ7-C0lM4X0w"
+         videoIds: [
+            { title: "ভিডিও ১", fileId: "https://drive.google.com/file/d/1v_1PF5pLhNmHcu84RafF5ZHnDi3EaeYw/view?usp=sharing", src: "" },
+            { title: "ভিডিও ২", fileId: "https://drive.google.com/file/d/1WBtGls2phn3-p6dTFecFAZNQOaqdGR4f/view?usp=drive_link", src: "" }
           ]
         },
         {
@@ -3054,9 +3054,13 @@
           containerEl.appendChild(card);
         });
 
-        (videoIds || []).forEach((vId, vIdx) => {
+        (videoIds || []).forEach((vItem, vIdx) => {
+          const videoObj = typeof vItem === "string"
+            ? { title: `ভিডিও ${vIdx + 1}`, fileId: vItem, src: "" }
+            : { title: vItem.title || `ভিডিও ${vIdx + 1}`, fileId: vItem.fileId || "", src: vItem.src || "" };
+
           containerEl.appendChild(
-            buildVideoCardElement({ title: `ভিডিও ${vIdx + 1}`, fileId: vId }, `ভিডিও ${vIdx + 1}`)
+            buildVideoCardElement(videoObj, videoObj.title)
           );
         });
       }
