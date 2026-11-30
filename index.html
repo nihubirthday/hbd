@@ -2345,6 +2345,16 @@ const btnPreviewAction = document.getElementById("btn-preview");
           btnPreviewAction.style.display = "none";
         }
       }
+
+      if (btnPreviewAction) {
+        btnPreviewAction.addEventListener("click", () => {
+          if (typeof enterSurpriseClimax === "function") {
+            enterSurpriseClimax();
+          } else if (typeof screenClimax !== "undefined" && screenClimax) {
+            showScreen(screenClimax);
+          }
+        });
+      }
       /* ---------------- 1. COUNTDOWN & HEART RAIN ---------------- */
       const targetDate = new Date(2026, 11, 1, 0, 0, 0, 0).getTime();
       const els = {
