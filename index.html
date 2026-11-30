@@ -468,54 +468,59 @@
       66% { transform: translate(6px, -6px) scale(0.96) rotate(8deg); }
     }
 
-    #bow-rig {
-      position: fixed;
-      bottom: clamp(18px, 4vh, 42px);
-      left: clamp(18px, 4vw, 56px);
-      width: 150px;
-      height: 150px;
-      z-index: 9;
-      pointer-events: auto;
-      touch-action: none;
-      cursor: grab;
-    }
+#bow-rig {
+  position: fixed;
+  bottom: clamp(18px, 4vh, 42px);
+  left: clamp(18px, 4vw, 56px);
+  width: 150px;
+  height: 150px;
+  z-index: 9;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+}
 
-    #bow-rig:active { cursor: grabbing; }
+#bow-rig:active {
+  cursor: grabbing;
+}
 
-    #bow-svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
+#bow-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 
-    #flying-arrow-svg {
-      position: fixed;
-      width: 96px;
-      height: 28px;
-      z-index: 10;
-      pointer-events: none;
-      display: none;
-      transform-origin: center center;
-      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
-    }
+#flying-arrow-svg {
+  position: fixed;
+  width: 96px;
+  height: 28px;
+  z-index: 10;
+  pointer-events: none;
+  display: none;
+  transform-origin: center center;
+  will-change: transform, left, top;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
+}
 
-    #rushing-heart {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      width: 140px;
-      height: 130px;
-      z-index: 15;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.18);
-      filter: drop-shadow(0 0 34px rgba(255, 215, 0, 0.85));
-    }
+#rushing-heart {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 130px;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.18);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 34px rgba(255, 215, 0, 0.85));
+}
 
-    #rushing-heart.rush-active {
-      opacity: 1;
-      animation: rushTowardFront 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+#rushing-heart.rush-active {
+  opacity: 1;
+  animation: rushTowardFront 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
     @keyframes rushTowardFront {
       0% {
@@ -1418,11 +1423,6 @@
         max-height: 72dvh;
       }
     }
-    @media (max-width: 600px) {
-      .balloon-line-group {
-        gap: 3px;
-        width: 98vw;
-      }
 
       .curly-string-svg {
         height: 26px;
@@ -2225,12 +2225,6 @@
         <div class="farman-sheet-roll bottom"></div>
       </div>
 
-      <!-- নিচে শুধু সামনে চলো বাটন -->
-      <div class="farman-bottom-action">
-        <button id="btn-farman-go-next" class="btn-cholo-samne" type="button">সামনে চলো</button>
-      </div>
-    </div>
-  </section>
 <!-- নিচে শুধু সামনে চলো বাটন -->
       <div class="farman-bottom-action">
         <button id="btn-farman-go-next" class="btn-cholo-samne" type="button">সামনে চলো</button>
@@ -2274,19 +2268,6 @@
       </div>
     </div>
   </section>
-
-  <!-- ==================== PHOTO LIGHTBOX ZOOM MODAL ==================== -->
-  <div id="photo-lightbox-modal" class="photo-lightbox-backdrop" role="dialog" aria-modal="true">
-    <img id="photo-lightbox-img" class="photo-lightbox-img" src="" alt="স্মৃতির ছবি" />
-    <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
-      <a id="photo-lightbox-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-drive-watch">
-        ড্রাইভে দেখুন
-      </a>
-      <button id="btn-close-photo-lightbox" type="button" class="btn-back-choice">
-        বন্ধ করুন
-      </button>
-    </div>
-  </div>  
 
   <!-- ==================== PHOTO LIGHTBOX ZOOM MODAL ==================== -->
   <div id="photo-lightbox-modal" class="photo-lightbox-backdrop" role="dialog" aria-modal="true">
@@ -3033,9 +3014,11 @@ syncCountdownActionButton(false);
         resetBowVisual();
       }
 
-      btnKajDekhi.addEventListener("click", () => {
-        enterSurpriseClimax();
-      });
+      if (btnPreviewAction) {
+  btnPreviewAction.addEventListener("click", () => {
+    enterSurpriseClimax();
+  });
+}
 
       /* ---------------- 4. ENVELOPE -> UNFOLD PAPER -> HANDWRITING BANGLA ---------------- */
       const envelopeWrap = document.getElementById("envelope-wrap");
@@ -3720,10 +3703,6 @@ syncCountdownActionButton(false);
         openClosingSection();
       });
 
-      btnFoldersToNextPage.addEventListener("click", () => {
-        showHeartFoldersOverview();
-        showScreen(screenNextFinal);
-      });
 
      btnFoldersToNextPage.addEventListener("click", () => {
         showHeartFoldersOverview();
