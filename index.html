@@ -4,13 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>A Special Day Counting For Nihu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --bg-dark-1: #06040a;
+      --bg-dark-2: #0e0716;
+      --bg-dark-3: #1a0924;
       --gold: #ffd700;
+      --gold-light: #fff1a8;
+      --gold-deep: #ff9f1c;
       --rose: #ff3b7f;
+      --rose-soft: #ff85b3;
     }
 
     * {
@@ -41,7 +48,8 @@
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.65s ease, visibility 0.65s ease;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     .screen.active {
@@ -56,7 +64,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 24px 16px 18px;
+      padding: 20px 14px 16px;
+      overflow: hidden;
       background:
         radial-gradient(circle at 50% 35%, rgba(255, 59, 127, 0.14), transparent 60%),
         linear-gradient(165deg, #07040c 0%, #11071a 55%, #050308 100%);
@@ -75,14 +84,16 @@
       position: relative;
       z-index: 4;
       text-align: center;
-      margin-top: 6px;
-      padding: 6px 14px;
+      margin-top: 4px;
+      padding: 4px 12px;
+      width: 100%;
+      max-width: 900px;
     }
 
     .animated-title {
-      font-size: clamp(1.25rem, 4.4vw, 2.5rem);
+      font-size: clamp(1.2rem, 4.2vw, 2.45rem);
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       background: linear-gradient(90deg, #ff85b3, #ffd700, #fff, #ff5e99, #ffd700);
       background-size: 240% auto;
@@ -112,10 +123,10 @@
     }
 
     .target-subtitle {
-      margin-top: 6px;
-      font-size: clamp(0.8rem, 2.4vw, 1rem);
+      margin-top: 5px;
+      font-size: clamp(0.78rem, 2.3vw, 0.98rem);
       color: #ffd6e7;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       opacity: 0.92;
     }
 
@@ -171,7 +182,7 @@
       align-items: center;
       justify-content: center;
       transform: translateY(-12px);
-      padding: 10px 16px;
+      padding: 10px 14px;
     }
 
     .clock-grid {
@@ -185,7 +196,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: clamp(46px, 12vw, 64px);
+      min-width: clamp(44px, 11.5vw, 62px);
     }
 
     .digit-box {
@@ -194,7 +205,7 @@
       border: 1.5px solid rgba(255, 224, 130, 0.65);
       border-radius: 12px;
       padding: 6px 8px;
-      min-width: clamp(46px, 12vw, 62px);
+      min-width: clamp(44px, 11.5vw, 60px);
       text-align: center;
       box-shadow:
         inset 0 2px 8px rgba(255, 255, 255, 0.18),
@@ -204,7 +215,7 @@
 
     .digit-value {
       display: inline-block;
-      font-size: clamp(1.25rem, 4.2vw, 1.95rem);
+      font-size: clamp(1.2rem, 4vw, 1.9rem);
       font-weight: 700;
       color: #fff9db;
       text-shadow: 0 2px 10px rgba(255, 215, 0, 0.65);
@@ -216,14 +227,26 @@
     }
 
     @keyframes digitFlipPop {
-      0% { transform: translateY(-75%) scale(0.75) rotateX(65deg); opacity: 0.25; color: #ffd700; }
-      60% { transform: translateY(8%) scale(1.1) rotateX(0deg); opacity: 1; color: #ffffff; }
-      100% { transform: translateY(0) scale(1) rotateX(0deg); opacity: 1; color: #fff9db; }
+      0% {
+        transform: translateY(-75%) scale(0.75) rotateX(65deg);
+        opacity: 0.25;
+        color: #ffd700;
+      }
+      60% {
+        transform: translateY(8%) scale(1.1) rotateX(0deg);
+        opacity: 1;
+        color: #ffffff;
+      }
+      100% {
+        transform: translateY(0) scale(1) rotateX(0deg);
+        opacity: 1;
+        color: #fff9db;
+      }
     }
 
     .time-label {
-      margin-top: 5px;
-      font-size: clamp(0.62rem, 1.8vw, 0.78rem);
+      margin-top: 4px;
+      font-size: clamp(0.6rem, 1.75vw, 0.76rem);
       font-weight: 600;
       color: #ffeaf2;
       letter-spacing: 0.8px;
@@ -232,8 +255,8 @@
     }
 
     .surprise-note {
-      margin-top: 10px;
-      font-size: clamp(0.72rem, 2.1vw, 0.88rem);
+      margin-top: 8px;
+      font-size: clamp(0.7rem, 2vw, 0.86rem);
       color: #fff0c2;
       background: rgba(0, 0, 0, 0.28);
       padding: 3px 10px;
@@ -247,12 +270,13 @@
       50% { box-shadow: 0 0 18px rgba(255, 215, 0, 0.65); }
     }
 
+    /* Pacing & Watch-Checking Cartoon on Screen 1 */
     .pace-lane {
       position: relative;
       z-index: 5;
       width: 100%;
       max-width: 680px;
-      height: 112px;
+      height: 106px;
       margin-bottom: 4px;
     }
 
@@ -261,7 +285,7 @@
       bottom: 0;
       left: 0;
       width: 96px;
-      height: 106px;
+      height: 104px;
       will-change: transform;
     }
 
@@ -289,11 +313,26 @@
     .pacer-actor.checking .leg-left,
     .pacer-actor.checking .leg-right { transform: rotate(0deg); }
 
-    @keyframes walkSwingA { 0% { transform: rotate(-28deg); } 100% { transform: rotate(28deg); } }
-    @keyframes walkSwingB { 0% { transform: rotate(28deg); } 100% { transform: rotate(-28deg); } }
-    @keyframes walkArmHold { 0% { transform: rotate(-10deg); } 100% { transform: rotate(10deg); } }
-    @keyframes walkBob { 0% { transform: translateY(0px) rotate(-2deg); } 100% { transform: translateY(-3px) rotate(2deg); } }
-    @keyframes checkWatchLift { 0% { transform: rotate(0deg); } 100% { transform: rotate(-62deg); } }
+    @keyframes walkSwingA {
+      0% { transform: rotate(-28deg); }
+      100% { transform: rotate(28deg); }
+    }
+    @keyframes walkSwingB {
+      0% { transform: rotate(28deg); }
+      100% { transform: rotate(-28deg); }
+    }
+    @keyframes walkArmHold {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(10deg); }
+    }
+    @keyframes walkBob {
+      0% { transform: translateY(0px) rotate(-2deg); }
+      100% { transform: translateY(-3px) rotate(2deg); }
+    }
+    @keyframes checkWatchLift {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-62deg); }
+    }
     @keyframes impatientGlance {
       0%, 100% { transform: rotate(0deg) translateY(0); }
       25% { transform: rotate(-8deg) translateY(1px); }
@@ -309,7 +348,7 @@
       background: #fff8e7;
       color: #2b0938;
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 12px;
@@ -326,9 +365,11 @@
       position: relative;
       z-index: 6;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      padding-bottom: 6px;
+      gap: 10px;
+      padding-bottom: 4px;
     }
 
     .btn-preview {
@@ -339,26 +380,42 @@
       background: linear-gradient(135deg, #ff2e79, #ff7b00);
       border: 2px solid rgba(255, 225, 130, 0.75);
       border-radius: 999px;
-      padding: 10px 26px;
+      padding: 10px 28px;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(255, 46, 121, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-preview:hover { transform: translateY(-2px) scale(1.04); }
+    .btn-preview:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(255, 215, 0, 0.45);
+    }
+
     .btn-preview:active { transform: scale(0.96); }
 
     /* ==================== SCREEN 2: BOW CHALLENGE & CLIMAX ==================== */
-    #screen-climax { background: #040207; }
-    #climax-rain-canvas, #climax-canvas {
+    #screen-climax {
+      background: #040207;
+      overflow: hidden;
+    }
+
+    #climax-rain-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 1;
       pointer-events: none;
     }
-    #climax-rain-canvas { z-index: 1; }
-    #climax-canvas { z-index: 2; }
+
+    #climax-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
 
     .challenge-layer {
       position: fixed;
@@ -367,24 +424,28 @@
       pointer-events: none;
       transition: opacity 0.45s ease;
     }
-    .challenge-layer.hidden { opacity: 0; pointer-events: none; }
+
+    .challenge-layer.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
 
     .challenge-hint {
       position: fixed;
-      top: 22px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 8;
+      max-width: 94vw;
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: clamp(0.88rem, 2.6vw, 1.08rem);
+      font-size: clamp(0.82rem, 2.5vw, 1.05rem);
       font-weight: 600;
       color: #ffe9f3;
-      background: rgba(12, 8, 18, 0.82);
+      background: rgba(12, 8, 18, 0.85);
       border: 1px solid rgba(255, 215, 0, 0.45);
-      padding: 7px 18px;
+      padding: 7px 16px;
       border-radius: 999px;
       text-align: center;
-      white-space: nowrap;
       backdrop-filter: blur(6px);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
     }
@@ -418,8 +479,14 @@
       touch-action: none;
       cursor: grab;
     }
+
     #bow-rig:active { cursor: grabbing; }
-    #bow-svg { width: 100%; height: 100%; overflow: visible; }
+
+    #bow-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
 
     #flying-arrow-svg {
       position: fixed;
@@ -451,9 +518,18 @@
     }
 
     @keyframes rushTowardFront {
-      0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.16) rotate(-10deg); }
-      75% { opacity: 1; transform: translate(-50%, -50%) scale(2.35) rotate(4deg); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2) rotate(0deg); }
+      0% {
+        opacity: 0.7;
+        transform: translate(-50%, -50%) scale(0.16) rotate(-10deg);
+      }
+      75% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2.35) rotate(4deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.2) rotate(0deg);
+      }
     }
 
     #heart-balloons-layer {
@@ -476,11 +552,19 @@
     }
 
     @keyframes floatHeartBalloon {
-      0% { transform: translate3d(0, 0, 0) rotate(var(--rot-start, -5deg)); opacity: 0; }
+      0% {
+        transform: translate3d(0, 0, 0) rotate(var(--rot-start, -5deg));
+        opacity: 0;
+      }
       10% { opacity: 0.78; }
-      50% { transform: translate3d(var(--sway, 26px), -55vh, 0) rotate(var(--rot-end, 6deg)); }
+      50% {
+        transform: translate3d(var(--sway, 26px), -55vh, 0) rotate(var(--rot-end, 6deg));
+      }
       90% { opacity: 0.72; }
-      100% { transform: translate3d(calc(var(--sway, 26px) * -0.4), -122vh, 0) rotate(var(--rot-start, -5deg)); opacity: 0; }
+      100% {
+        transform: translate3d(calc(var(--sway, 26px) * -0.4), -122vh, 0) rotate(var(--rot-start, -5deg));
+        opacity: 0;
+      }
     }
 
     .hb-balloon-body {
@@ -490,9 +574,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.14));
     }
 
-    .hb-balloon-body svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hb-balloon-body svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
     .hb-balloon-label {
       position: relative;
@@ -502,7 +592,7 @@
       font-weight: 700;
       line-height: 1.06;
       text-align: center;
-      color: rgba(255, 245, 250, 0.68);
+      color: rgba(255, 245, 250, 0.72);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
       transform: translateY(-4px);
       padding: 0 4px;
@@ -534,15 +624,27 @@
       width: min(97vw, 980px);
       opacity: 0;
       transform: translate(-50%, 36vh) scale(0.88);
-      transition: opacity 0.65s ease, transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition:
+        opacity 0.65s ease,
+        transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .balloon-line-group.line-enter { opacity: 1; transform: translate(-50%, -56%) scale(1); }
-    .balloon-line-group.line-drift { opacity: 1; animation: lineGentleFly 3.2s ease-in-out infinite alternate; }
+    .balloon-line-group.line-enter {
+      opacity: 1;
+      transform: translate(-50%, -56%) scale(1);
+    }
+
+    .balloon-line-group.line-drift {
+      opacity: 1;
+      animation: lineGentleFly 3.2s ease-in-out infinite alternate;
+    }
+
     .balloon-line-group.line-exit {
       opacity: 0;
       transform: translate(-50%, -115vh) scale(0.92);
-      transition: opacity 0.65s ease, transform 0.95s cubic-bezier(0.4, 0, 0.8, 0.6);
+      transition:
+        opacity 0.65s ease,
+        transform 0.95s cubic-bezier(0.4, 0, 0.8, 0.6);
     }
 
     @keyframes lineGentleFly {
@@ -558,7 +660,9 @@
       animation-delay: var(--cdelay, 0s);
     }
 
-    .letter-balloon-unit.space-gap { width: clamp(14px, 2.8vw, 26px); }
+    .letter-balloon-unit.space-gap {
+      width: clamp(14px, 2.8vw, 26px);
+    }
 
     @keyframes charBob {
       0%, 100% { transform: translateY(0px); }
@@ -575,7 +679,12 @@
       filter: drop-shadow(0 9px 18px rgba(0, 0, 0, 0.68));
     }
 
-    .heart-char-balloon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .heart-char-balloon svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
     .heart-char-text {
       position: relative;
@@ -586,7 +695,9 @@
       line-height: 1;
       color: #ffffff;
       transform: translateY(-3px);
-      text-shadow: 0 2px 0 rgba(90, 0, 38, 0.9), 0 0 12px rgba(255, 255, 255, 0.55);
+      text-shadow:
+        0 2px 0 rgba(90, 0, 38, 0.9),
+        0 0 12px rgba(255, 255, 255, 0.55);
     }
 
     .curly-string-svg {
@@ -623,20 +734,28 @@
 
     .btn-lets-forward {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       color: #24062b;
       background: linear-gradient(135deg, #ffd700, #ffae00);
       border: 1.5px solid #fff5b8;
       border-radius: 999px;
-      padding: 6px 15px;
+      padding: 7px 16px;
       cursor: pointer;
       box-shadow: 0 5px 16px rgba(255, 215, 0, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
       white-space: nowrap;
     }
 
-    /* ==================== SCREEN 3: LETTER ==================== */
+    .btn-lets-forward:hover {
+      transform: scale(1.06);
+      box-shadow: 0 7px 22px rgba(255, 215, 0, 0.7);
+    }
+
+    .btn-lets-forward:active { transform: scale(0.95); }
+
+    /* ==================== SCREEN 3: ENVELOPE -> UNFOLD PAPER -> HANDWRITING BANGLA ==================== */
     #screen-letter {
       display: flex;
       flex-direction: column;
@@ -646,7 +765,6 @@
       background:
         radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.08), transparent 55%),
         linear-gradient(160deg, #06030a 0%, #100718 55%, #040207 100%);
-      overflow-y: auto;
     }
 
     .letter-stage-box {
@@ -684,6 +802,7 @@
       border: 2px solid #ffd700;
       border-radius: 14px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      overflow: visible;
     }
 
     .envelope-flap {
@@ -701,7 +820,10 @@
       border-top-right-radius: 12px;
     }
 
-    .envelope-wrap.open .envelope-flap { transform: rotateX(175deg); z-index: 1; }
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
 
     .envelope-heart-seal {
       position: absolute;
@@ -711,10 +833,13 @@
       z-index: 5;
       font-size: 1.5rem;
       color: #e11d48;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
       transition: opacity 0.35s ease;
     }
 
-    .envelope-wrap.open .envelope-heart-seal { opacity: 0; }
+    .envelope-wrap.open .envelope-heart-seal {
+      opacity: 0;
+    }
 
     .envelope-label {
       position: absolute;
@@ -734,18 +859,27 @@
       max-height: 74dvh;
       overflow-y: auto;
       background:
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(180, 130, 70, 0.14) 32px),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(180, 130, 70, 0.14) 32px
+        ),
         linear-gradient(180deg, #fffdf5 0%, #fbf3dc 100%);
       color: #2b1608;
       border: 2px solid #e6c478;
       border-radius: 16px;
       padding: clamp(20px, 4.5vw, 34px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(218, 178, 92, 0.22);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 0 28px rgba(218, 178, 92, 0.22);
       font-family: 'Noto Serif Bengali', 'Hind Siliguri', cursive, sans-serif;
       opacity: 0;
       transform: translateY(70px) scaleY(0.18);
       transform-origin: center top;
-      transition: opacity 0.55s ease, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      transition:
+        opacity 0.55s ease,
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
@@ -784,7 +918,10 @@
       animation: caretBlink 0.7s infinite;
     }
 
-    @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
 
     .letter-next-wrap {
       position: relative;
@@ -796,7 +933,11 @@
       pointer-events: none;
     }
 
-    .letter-next-wrap.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .letter-next-wrap.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
 
     .btn-cholo-samne {
       font-family: 'Hind Siliguri', sans-serif;
@@ -812,10 +953,13 @@
       transition: transform 0.2s ease;
     }
 
-    .btn-cholo-samne:hover { transform: translateY(-2px) scale(1.04); }
+    .btn-cholo-samne:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
 
-    /* ==================== SCREEN 4 & 6: CHOICE PAGES ==================== */
-    #screen-choice, #screen-next-choice {
+    /* ==================== SCREEN 4 & SCREEN 6: CENTERED CHOICE SCREENS ==================== */
+    #screen-choice,
+    #screen-next-choice {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -828,11 +972,12 @@
     }
 
     .choice-card {
-      width: min(520px, 94vw);
+      width: min(540px, 94vw);
+      margin: 0 auto;
       background: rgba(255, 255, 255, 0.05);
       border: 1.5px solid rgba(255, 215, 0, 0.35);
       border-radius: 24px;
-      padding: clamp(24px, 5vw, 38px) 20px;
+      padding: clamp(24px, 5vw, 38px) 22px;
       backdrop-filter: blur(10px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
@@ -849,11 +994,16 @@
       font-family: 'Hind Siliguri', sans-serif;
       font-size: clamp(0.92rem, 2.7vw, 1.08rem);
       color: #ffe8f1;
-      margin-bottom: 26px;
-      line-height: 1.6;
+      margin-bottom: 24px;
+      line-height: 1.65;
     }
 
-    .choice-buttons { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .choice-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
 
     .btn-choice-memory {
       width: min(320px, 100%);
@@ -870,7 +1020,9 @@
       transition: transform 0.2s ease;
     }
 
-    .btn-choice-memory:hover { transform: translateY(-2px) scale(1.03); }
+    .btn-choice-memory:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
 
     .btn-choice-skip {
       width: min(320px, 100%);
@@ -886,24 +1038,27 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .btn-choice-skip:hover { transform: translateY(-2px); background: rgba(255, 59, 127, 0.35); }
+    .btn-choice-skip:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 59, 127, 0.35);
+    }
 
-    /* ==================== SCREEN 5, 7, 8: GALLERIES & FOLDERS ==================== */
-    #screen-memories, #screen-old-me, #screen-our-memories {
+    /* ==================== SCREEN 5 & SCREEN 7: CENTERED VIDEO GRIDS ==================== */
+    #screen-memories,
+    #screen-old-me {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 36px;
+      padding: 24px 16px 36px;
       background:
-        radial-gradient(circle at 50% 12%, rgba(255, 215, 0, 0.14), transparent 55%),
-        linear-gradient(165deg, #06030a 0%, #150721 55%, #040207 100%);
-      overflow-y: auto;
+        radial-gradient(circle at 50% 15%, rgba(255, 215, 0, 0.1), transparent 55%),
+        linear-gradient(165deg, #06030a 0%, #12071c 55%, #040207 100%);
     }
 
     .memories-header {
       width: min(960px, 95vw);
+      margin: 0 auto 20px;
       text-align: center;
-      margin-bottom: 18px;
     }
 
     .memories-title {
@@ -922,17 +1077,17 @@
     }
 
     .video-list {
-      width: min(960px, 95vw);
+      width: min(920px, 95vw);
+      margin: 0 auto 24px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 18px;
+      justify-content: center;
     }
 
-    /* পুরনো আমি-র মতো থাম্বলাইন কার্ড */
     .video-card {
       background: rgba(255, 255, 255, 0.05);
-      border: 1.2px solid rgba(255, 215, 0, 0.32);
+      border: 1.2px solid rgba(255, 215, 0, 0.3);
       border-radius: 18px;
       padding: 12px;
       display: flex;
@@ -941,54 +1096,37 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
 
-    .photo-card-thumb {
-      position: relative;
+    .video-frame {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 9;
       border-radius: 12px;
-      background: linear-gradient(145deg, #1b0b29, #0b0512);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b0612;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
+      text-align: center;
+      padding: 8px;
     }
 
-    .photo-card-thumb img {
+    .photo-frame {
+      aspect-ratio: 4 / 3;
+      padding: 0;
+    }
+
+    .video-frame iframe,
+    .video-frame video,
+    .video-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      border: 0;
       display: block;
+      object-fit: cover;
+      border-radius: 10px;
     }
 
-    .video-thumb-overlay {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 50% 45%, rgba(255, 59, 127, 0.22), rgba(10, 4, 18, 0.85));
-    }
-
-    .play-circle-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff2e79, #ffd700);
-      color: #1c0524;
-      font-size: 1.25rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.45);
-    }
-
-    .video-card-title {
+    .video-caption {
       font-family: 'Hind Siliguri', sans-serif;
       font-size: 0.98rem;
       font-weight: 700;
@@ -996,158 +1134,32 @@
       text-align: center;
     }
 
-    .video-card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-card-play {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #1f0526;
-      background: linear-gradient(135deg, #ffd700, #ff9f1c);
-      border: none;
-      border-radius: 999px;
-      padding: 7px 10px;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .btn-card-drive {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(255, 59, 127, 0.28);
-      border: 1px solid rgba(255, 133, 179, 0.7);
-      border-radius: 999px;
-      padding: 7px 10px;
-      text-decoration: none;
-      text-align: center;
-    }
-
-    .heart-folders-grid {
-      width: min(980px, 95vw);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 24px 18px;
-      margin-bottom: 24px;
-      justify-items: center;
-    }
-
-    .heart-folder-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      max-width: 240px;
-    }
-
-    .heart-folder-title {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #ffeaf2;
-      text-align: center;
-      line-height: 1.35;
-      min-height: 2.6em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .heart-folder-btn {
-      position: relative;
-      width: 148px;
-      height: 136px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 8px 20px rgba(255, 45, 110, 0.45));
-      transition: transform 0.22s ease, filter 0.22s ease;
-    }
-
-    .heart-folder-btn:hover {
-      transform: scale(1.07);
-      filter: drop-shadow(0 12px 26px rgba(255, 215, 0, 0.55));
-    }
-
-    .heart-folder-btn svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .heart-folder-count {
-      position: relative;
-      z-index: 2;
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #fff9db;
-      transform: translateY(-5px);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-    }
-
-    .folder-detail-box {
-      width: min(980px, 95vw);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      margin-bottom: 20px;
-    }
-
-    .folder-detail-box.active { display: flex; }
-
-    .folder-detail-heading {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: clamp(1.2rem, 3.6vw, 1.65rem);
-      font-weight: 700;
-      color: #ffd700;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      border-radius: 16px;
-      padding: 10px 20px;
-      width: 100%;
-    }
-
-    .folder-photos-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .folder-photo-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      border-radius: 14px;
-      padding: 8px;
-      cursor: pointer;
-    }
-
-    .folder-photo-card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 10px;
+    .btn-drive-watch {
       display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #ff2e79, #ff7b00);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.18s ease;
+    }
+
+    .btn-drive-watch:hover {
+      transform: scale(1.03);
     }
 
     .memories-footer-actions {
+      width: min(920px, 95vw);
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
+      align-items: center;
       padding-bottom: 16px;
     }
 
@@ -1161,65 +1173,256 @@
       border-radius: 999px;
       padding: 9px 22px;
       cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
-    .media-modal {
+    .btn-back-choice:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* ==================== SCREEN 8 ("আমাদের সৃতি" — HEART FOLDERS) & CLOSING OPTIONS ==================== */
+    #screen-our-memories-folders {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 215, 0, 0.14), transparent 55%),
+        linear-gradient(165deg, #06030a 0%, #150721 55%, #040207 100%);
+    }
+
+    #screen-closing-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 59, 127, 0.15), transparent 58%),
+        linear-gradient(160deg, #06030b 0%, #160722 55%, #050208 100%);
+      text-align: center;
+    }
+
+    .closing-options-card {
+      width: min(580px, 94vw);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(255, 215, 0, 0.38);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 38px) 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68);
+    }
+
+    .closing-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .memory-option-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .memory-warning-hint {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ff9ebb;
+      background: rgba(255, 46, 121, 0.16);
+      border: 1px solid rgba(255, 133, 179, 0.42);
+      border-radius: 999px;
+      padding: 4px 12px;
+      line-height: 1.35;
+    }
+
+    .heart-folders-grid {
+      width: min(1020px, 95vw);
+      margin: 0 auto 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      justify-content: center;
+    }
+
+    .heart-folder-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 215, 0, 0.32);
+      border-radius: 22px;
+      padding: 18px 14px 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .heart-folder-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 215, 0, 0.78);
+      box-shadow: 0 18px 38px rgba(255, 46, 121, 0.28);
+    }
+
+    .heart-folder-title-above {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(0.98rem, 2.5vw, 1.14rem);
+      font-weight: 700;
+      color: #ffd700;
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      min-height: 2.9em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-shape-folder-btn {
+      position: relative;
+      width: 144px;
+      height: 134px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 22px rgba(255, 35, 105, 0.55));
+    }
+
+    .heart-shape-folder-btn:hover {
+      transform: scale(1.08);
+      filter: drop-shadow(0 12px 28px rgba(255, 215, 0, 0.65));
+    }
+
+    .heart-shape-folder-btn:active {
+      transform: scale(0.95);
+    }
+
+    .heart-shape-folder-btn svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .heart-folder-inner-label {
+      position: relative;
+      z-index: 2;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff9e6;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      transform: translateY(-4px);
+      text-align: center;
+      line-height: 1.25;
+      padding: 0 12px;
+    }
+
+    .album-section-wrap {
+      width: min(980px, 95vw);
+      margin: 0 auto 24px;
+    }
+
+    .our-memories-banner {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.14), rgba(255, 59, 127, 0.16));
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      border-radius: 18px;
+      padding: 13px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .our-memories-banner-text {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(1.12rem, 3.5vw, 1.5rem);
+      font-weight: 700;
+      color: #ffd700;
+      letter-spacing: 0.4px;
+    }
+
+    .our-memories-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      justify-content: center;
+    }
+
+    /* Fullscreen Lightbox for Photo Zoom */
+    .photo-lightbox-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 80;
       background: rgba(4, 2, 8, 0.92);
+      backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      gap: 14px;
+      padding: 16px;
     }
 
-    .media-modal.open { display: flex; }
-
-    .media-modal-box {
-      width: min(760px, 95vw);
-      max-height: 78dvh;
-      background: #12071c;
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
-      border-radius: 18px;
-      padding: 14px;
+    .photo-lightbox-backdrop.open {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      overflow: auto;
     }
 
-    .media-modal-box img,
-    .media-modal-box video {
-      max-width: 100%;
-      max-height: 58dvh;
-      border-radius: 12px;
-      display: block;
-      background: #000;
+    .photo-lightbox-img {
+      max-width: 92vw;
+      max-height: 76dvh;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 215, 0, 0.6);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      object-fit: contain;
+      background: #0b0612;
     }
 
-    .media-modal-caption {
-      font-family: 'Hind Siliguri', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffd700;
-      text-align: center;
-    }
+    @media (max-width: 600px) {
+      .balloon-line-group {
+        gap: 3px;
+        width: 98vw;
+      }
 
-    .media-modal-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
+      .curly-string-svg {
+        height: 26px;
+      }
+
+      #bow-rig {
+        width: 124px;
+        height: 124px;
+        bottom: 14px;
+        left: 12px;
+      }
+
+      #target-heart-box {
+        width: 84px;
+        height: 78px;
+        top: 64px;
+        right: 14px;
+      }
+
+      .paper-sheet {
+        padding: 18px 16px;
+        max-height: 72dvh;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== SCREEN 1: COUNTDOWN ==================== -->
+  <!-- ==================== SCREEN 1: COUNTDOWN (SURPRISE MODE) ==================== -->
   <section id="screen-countdown" class="screen active">
     <canvas id="heart-rain-canvas"></canvas>
 
@@ -1245,7 +1448,13 @@
           </defs>
           <path
             class="heart-shape-path"
-            d="M200 345 C200 345 32 238 32 118 C32 58 78 20 128 20 C162 20 188 38 200 66 C212 38 238 20 272 20 C322 20 368 58 368 118 C368 238 200 345 200 345 Z"
+            d="M200 345
+               C200 345 32 238 32 118
+               C32 58 78 20 128 20
+               C162 20 188 38 200 66
+               C212 38 238 20 272 20
+               C322 20 368 58 368 118
+               C368 238 200 345 200 345 Z"
           />
         </svg>
 
@@ -1285,14 +1494,18 @@
             <line x1="54" y1="74" x2="60" y2="98" stroke="#ffd6e7" stroke-width="5" stroke-linecap="round" />
             <ellipse cx="62" cy="100" rx="7" ry="3.5" fill="#ffd700" />
           </g>
+
           <rect x="37" y="48" width="22" height="28" rx="9" fill="#ff4d8d" />
+
           <g class="arm-other">
             <line x1="58" y1="53" x2="69" y2="68" stroke="#ffe3ec" stroke-width="4.5" stroke-linecap="round" />
           </g>
+
           <g class="arm-watch">
             <line x1="38" y1="53" x2="26" y2="66" stroke="#ffe3ec" stroke-width="4.5" stroke-linecap="round" />
             <circle cx="25" cy="67" r="4.5" fill="#ffd700" stroke="#2a0936" stroke-width="1.5" />
           </g>
+
           <g class="pacer-head">
             <circle cx="48" cy="30" r="17" fill="#ffe5ec" stroke="#ff85b3" stroke-width="2" />
             <path d="M32 25 Q48 10 64 25 Q56 18 48 20 Q39 18 32 25 Z" fill="#ffd700" />
@@ -1339,8 +1552,20 @@
 
       <div id="bow-rig" title="তীর পিছনে টেনে ছেড়ে দিন">
         <svg id="bow-svg" viewBox="0 0 150 150">
-          <path id="bow-string" d="M 32 22 L 32 128" stroke="#fff3b0" stroke-width="2.2" fill="none" />
-          <path d="M 32 22 C 88 42, 88 108, 32 128" stroke="#ffd700" stroke-width="7" stroke-linecap="round" fill="none" />
+          <path
+            id="bow-string"
+            d="M 32 22 L 32 128"
+            stroke="#fff3b0"
+            stroke-width="2.2"
+            fill="none"
+          />
+          <path
+            d="M 32 22 C 88 42, 88 108, 32 128"
+            stroke="#ffd700"
+            stroke-width="7"
+            stroke-linecap="round"
+            fill="none"
+          />
           <g id="bow-arrow-group">
             <line id="bow-arrow-shaft" x1="32" y1="75" x2="112" y2="75" stroke="#fff8dc" stroke-width="3.5" stroke-linecap="round" />
             <polygon id="bow-arrow-tip" points="122,75 106,68 109,75 106,82" fill="#ffd700" />
@@ -1439,22 +1664,20 @@
     </div>
   </section>
 
-  <!-- ==================== SCREEN 6: NEXT CHOICE ==================== -->
+  <!-- ==================== SCREEN 6: NEXT CHOICE ("পুরনো আমি" / "সামনে যাই") ==================== -->
   <section id="screen-next-choice" class="screen">
     <div class="choice-card">
       <h2 class="choice-title">কোনদিকে যেতে চাও?</h2>
-      <p class="choice-sub">"পুরনো আমি"-এর ৪টি ভিডিও দেখতে পারো, অথবা "সামনে যাই" দিয়ে "আমাদের সৃতি"-তে যেতে পারো।</p>
+      <p class="choice-sub">"পুরনো আমি"-এর ৪টি ভিডিও দেখতে পারো, অথবা "সামনে যাই" দিয়ে পরবর্তী অংশে যেতে পারো।</p>
       <div class="choice-buttons">
         <button id="btn-purono-ami" class="btn-choice-memory" type="button">পুরনো আমি</button>
         <button id="btn-samne-jai" class="btn-choice-skip" type="button">সামনে যাই</button>
-      </div>
-      <div style="margin-top:16px;">
         <button id="btn-back-from-next-choice" class="btn-back-choice" type="button">পেছনে যাও</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== SCREEN 7: "পুরনো আমি" ==================== -->
+  <!-- ==================== SCREEN 7: "পুরনো আমি" (4 VIDEOS) ==================== -->
   <section id="screen-old-me" class="screen">
     <div class="memories-header">
       <h2 class="memories-title">পুরনো আমি 🎥</h2>
@@ -1469,38 +1692,82 @@
     </div>
   </section>
 
-  <!-- ==================== SCREEN 8: "আমাদের সৃতি" ==================== -->
-  <section id="screen-our-memories" class="screen">
-    <div class="memories-header">
-      <h2 class="memories-title">আমাদের সৃতি 💖</h2>
-      <p class="memories-note">যেকোনো লাভ ফোল্ডারে চাপ দিলে সেই ফোল্ডারের ছবি ও ভিডিও দেখা যাবে</p>
-    </div>
+  <!-- ==================== CLOSING SECTION: "আমাদের সৃতি" vs "পরবর্তী পেজ" ==================== -->
+  <section id="screen-closing-section" class="screen">
+    <div class="closing-options-card">
+      <h2 class="choice-title">শেষের সিদ্ধান্ত</h2>
+      <p class="choice-sub">নিচের দুটি অপশন থেকে বেছে নাও।</p>
 
-    <div id="heart-folders-grid" class="heart-folders-grid"></div>
+      <div class="closing-options-row">
+        <div class="memory-option-group">
+          <span class="memory-warning-hint">না খোলাই ভালো । স্কিপ করে পরবর্তী পেজে যাও</span>
+          <button id="btn-open-amader-sriti" class="btn-choice-skip" type="button">আমাদের সৃতি</button>
+        </div>
 
-    <div id="folder-detail-box" class="folder-detail-box">
-      <div id="folder-detail-heading" class="folder-detail-heading"></div>
-      <div id="folder-photos-grid" class="folder-photos-grid"></div>
-      <div id="folder-videos-grid" class="video-list" style="margin-bottom:0;"></div>
-      <button id="btn-close-folder-detail" class="btn-back-choice" type="button">পিছনে যাও</button>
-    </div>
+        <div class="memory-option-group">
+          <button id="btn-go-next-page" class="btn-cholo-samne" type="button">পরবর্তী পেজ</button>
+        </div>
+      </div>
 
-    <div id="screen8-main-footer" class="memories-footer-actions">
-      <button id="btn-our-memories-back" class="btn-back-choice" type="button">পেছনে যাও</button>
-      <button id="btn-restart-from-start" class="btn-cholo-samne" type="button">শুরুতে ফিরে যাও</button>
+      <div class="memories-footer-actions" style="margin-top:24px; padding-bottom:0;">
+        <button id="btn-closing-back" class="btn-back-choice" type="button">পেছনে যাও</button>
+      </div>
     </div>
   </section>
 
-  <!-- ==================== LIGHTBOX / ON-SITE VIDEO PLAYER MODAL ==================== -->
-  <div id="media-modal" class="media-modal">
-    <div class="media-modal-box">
-      <img id="modal-img" alt="Memory" style="display:none;" />
-      <video id="modal-video" controls playsinline style="display:none;"></video>
-      <div id="modal-caption" class="media-modal-caption"></div>
-      <div class="media-modal-actions">
-        <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-card-drive" style="display:none;">ড্রাইভে খুলুন</a>
-        <button id="btn-close-modal" class="btn-back-choice" type="button">বন্ধ করুন</button>
+  <!-- ==================== SCREEN 8: "আমাদের সৃতি" (8 HEART-SHAPED FOLDERS) ==================== -->
+  <section id="screen-our-memories-folders" class="screen">
+    <div class="memories-header">
+      <h2 class="memories-title">আমাদের সৃতি 💖</h2>
+      <p class="memories-note">যেকোনো লাভ বাটনে চাপ দিলে সেই ফোল্ডারের ছবি ও ভিডিও দেখা যাবে</p>
+    </div>
+
+    <!-- Overview: All 8 Heart-Shaped Folder Buttons with Titles Above Each Heart -->
+    <div id="heart-folders-overview" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+      <div id="heart-folders-grid" class="heart-folders-grid"></div>
+
+      <div class="memories-footer-actions">
+        <button id="btn-folders-back-to-closing" class="btn-back-choice" type="button">পেছনে যাও</button>
+        <button id="btn-folders-to-next-page" class="btn-cholo-samne" type="button">পরবর্তী পেজ</button>
       </div>
+    </div>
+
+    <!-- Folder Detail View: Only photos/media of selected folder + ONLY "পিছনে যাও" button at bottom -->
+    <div id="heart-folder-detail-view" class="album-section-wrap" style="display:none;">
+      <div class="our-memories-banner">
+        <div id="active-folder-title" class="our-memories-banner-text"></div>
+      </div>
+
+      <div id="active-folder-photos-grid" class="our-memories-grid"></div>
+
+      <div class="memories-footer-actions" style="margin-top:26px;">
+        <button id="btn-folder-detail-back" class="btn-cholo-samne" type="button">পিছনে যাও</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL NEXT PAGE ==================== -->
+  <section id="screen-next-final" class="screen" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px; background: radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.14), transparent 58%), linear-gradient(160deg, #06030b 0%, #160722 55%, #050208 100%); text-align:center;">
+    <div class="choice-card">
+      <h2 class="choice-title">পরবর্তী পেজ ✨</h2>
+      <p class="choice-sub">শুভ জন্মদিন প্রিয় নিহু। তোমার আগামীর প্রতিটি দিন হোক আনন্দে ও শান্তিতে ভরা। 💖</p>
+      <div class="choice-buttons">
+        <button id="btn-final-back" class="btn-choice-skip" type="button">পেছনে যাও</button>
+        <button id="btn-restart-from-start" class="btn-choice-memory" type="button">শুরুতে ফিরে যাও</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PHOTO LIGHTBOX ZOOM MODAL ==================== -->
+  <div id="photo-lightbox-modal" class="photo-lightbox-backdrop" role="dialog" aria-modal="true">
+    <img id="photo-lightbox-img" class="photo-lightbox-img" src="" alt="স্মৃতির ছবি" />
+    <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+      <a id="photo-lightbox-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-drive-watch">
+        ড্রাইভে দেখুন
+      </a>
+      <button id="btn-close-photo-lightbox" type="button" class="btn-back-choice">
+        বন্ধ করুন
+      </button>
     </div>
   </div>
 
@@ -1513,7 +1780,9 @@
       const screenMemories = document.getElementById("screen-memories");
       const screenNextChoice = document.getElementById("screen-next-choice");
       const screenOldMe = document.getElementById("screen-old-me");
-      const screenOurMemories = document.getElementById("screen-our-memories");
+      const screenClosingSection = document.getElementById("screen-closing-section");
+      const screenOurMemoriesFolders = document.getElementById("screen-our-memories-folders");
+      const screenNextFinal = document.getElementById("screen-next-final");
 
       const allScreens = [
         screenCountdown,
@@ -1523,126 +1792,16 @@
         screenMemories,
         screenNextChoice,
         screenOldMe,
-        screenOurMemories
+        screenClosingSection,
+        screenOurMemoriesFolders,
+        screenNextFinal
       ];
 
       function showScreen(targetScreen) {
-        allScreens.forEach((sc) => sc.classList.toggle("active", sc === targetScreen));
-      }
-
-      /* ---------------- MEDIA MODAL (ON-SITE VIDEO & PHOTO + DRIVE LINK) ---------------- */
-      const mediaModal = document.getElementById("media-modal");
-      const modalImg = document.getElementById("modal-img");
-      const modalVideo = document.getElementById("modal-video");
-      const modalCaption = document.getElementById("modal-caption");
-      const modalDriveLink = document.getElementById("modal-drive-link");
-      const btnCloseModal = document.getElementById("btn-close-modal");
-
-      function openPhotoModal(src, caption, driveUrl) {
-        modalVideo.pause();
-        modalVideo.removeAttribute("src");
-        modalVideo.style.display = "none";
-        modalImg.src = src;
-        modalImg.style.display = "block";
-        modalCaption.textContent = caption || "";
-        if (driveUrl) {
-          modalDriveLink.href = driveUrl;
-          modalDriveLink.style.display = "inline-block";
-        } else {
-          modalDriveLink.style.display = "none";
-        }
-        mediaModal.classList.add("open");
-      }
-
-      function openVideoModal(videoItem) {
-        modalImg.style.display = "none";
-        modalImg.removeAttribute("src");
-        modalCaption.textContent = videoItem.title || "ভিডিও";
-
-        if (videoItem.driveUrl) {
-          modalDriveLink.href = videoItem.driveUrl;
-          modalDriveLink.style.display = "inline-block";
-        } else {
-          modalDriveLink.style.display = "none";
-        }
-
-        if (videoItem.streamUrl) {
-          modalVideo.src = videoItem.streamUrl;
-          modalVideo.style.display = "block";
-          modalVideo.play().catch(() => {});
-        } else {
-          modalVideo.pause();
-          modalVideo.removeAttribute("src");
-          modalVideo.style.display = "none";
-          modalCaption.textContent = `${videoItem.title} — সাইটে প্লে করার জন্য ভিডিওর সরাসরি লিংক (streamUrl) বসাও, অথবা "ড্রাইভে খুলুন"-এ চাপ দাও।`;
-        }
-
-        mediaModal.classList.add("open");
-      }
-
-      function closeMediaModal() {
-        modalVideo.pause();
-        modalVideo.removeAttribute("src");
-        mediaModal.classList.remove("open");
-      }
-
-      btnCloseModal.addEventListener("click", closeMediaModal);
-      mediaModal.addEventListener("click", (e) => {
-        if (e.target === mediaModal) closeMediaModal();
-      });
-
-      /* পুরনো আমি-র মতো থাম্বলাইন কার্ড + সাইটে প্লে ও ড্রাইভে খোলার আলাদা বাটন */
-      function createVideoCardElement(item) {
-        const card = document.createElement("div");
-        card.className = "video-card";
-
-        const thumb = document.createElement("div");
-        thumb.className = "photo-card-thumb";
-
-        if (item.thumbUrl) {
-          const img = document.createElement("img");
-          img.src = item.thumbUrl;
-          img.alt = item.title;
-          thumb.appendChild(img);
-        } else {
-          const overlay = document.createElement("div");
-          overlay.className = "video-thumb-overlay";
-          const playCircle = document.createElement("div");
-          playCircle.className = "play-circle-btn";
-          playCircle.textContent = "▶";
-          overlay.appendChild(playCircle);
-          thumb.appendChild(overlay);
-        }
-
-        thumb.addEventListener("click", () => openVideoModal(item));
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "video-card-title";
-        titleEl.textContent = item.title;
-
-        const actions = document.createElement("div");
-        actions.className = "video-card-actions";
-
-        const btnPlay = document.createElement("button");
-        btnPlay.type = "button";
-        btnPlay.className = "btn-card-play";
-        btnPlay.textContent = "▶ সাইটে প্লে";
-        btnPlay.addEventListener("click", () => openVideoModal(item));
-
-        const btnDrive = document.createElement("a");
-        btnDrive.className = "btn-card-drive";
-        btnDrive.textContent = "ড্রাইভে খুলুন";
-        btnDrive.href = item.driveUrl || "#";
-        btnDrive.target = "_blank";
-        btnDrive.rel = "noopener noreferrer";
-
-        actions.appendChild(btnPlay);
-        actions.appendChild(btnDrive);
-
-        card.appendChild(thumb);
-        card.appendChild(titleEl);
-        card.appendChild(actions);
-        return card;
+        allScreens.forEach((sc) => {
+          sc.classList.toggle("active", sc === targetScreen);
+          sc.scrollTop = 0;
+        });
       }
 
       /* ---------------- 1. COUNTDOWN & HEART RAIN ---------------- */
@@ -1655,6 +1814,7 @@
         status: document.getElementById("cd-status")
       };
       const prevVals = { days: "", hours: "", mins: "", secs: "" };
+      let countdownCompletedAutoEntered = false;
 
       function setDigit(el, key, valStr) {
         if (!el) return;
@@ -1667,21 +1827,43 @@
         }
       }
 
+      function enterSurpriseClimax() {
+        resetClimaxState();
+        showScreen(screenClimax);
+      }
+
       function updateCountdown() {
-        const diff = targetDate - Date.now();
+        const now = Date.now();
+        const diff = targetDate - now;
+
         if (diff <= 0) {
           setDigit(els.days, "days", "00");
           setDigit(els.hours, "hours", "00");
           setDigit(els.mins, "mins", "00");
           setDigit(els.secs, "secs", "00");
           if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
+
+          if (!countdownCompletedAutoEntered && screenCountdown.classList.contains("active")) {
+            countdownCompletedAutoEntered = true;
+            setTimeout(() => {
+              if (screenCountdown.classList.contains("active")) {
+                enterSurpriseClimax();
+              }
+            }, 900);
+          }
           return;
         }
+
         const totalSecs = Math.floor(diff / 1000);
-        setDigit(els.days, "days", String(Math.floor(totalSecs / 86400)).padStart(2, "0"));
-        setDigit(els.hours, "hours", String(Math.floor((totalSecs % 86400) / 3600)).padStart(2, "0"));
-        setDigit(els.mins, "mins", String(Math.floor((totalSecs % 3600) / 60)).padStart(2, "0"));
-        setDigit(els.secs, "secs", String(totalSecs % 60).padStart(2, "0"));
+        const days = Math.floor(totalSecs / 86400);
+        const hours = Math.floor((totalSecs % 86400) / 3600);
+        const mins = Math.floor((totalSecs % 3600) / 60);
+        const secs = totalSecs % 60;
+
+        setDigit(els.days, "days", String(days).padStart(2, "0"));
+        setDigit(els.hours, "hours", String(hours).padStart(2, "0"));
+        setDigit(els.mins, "mins", String(mins).padStart(2, "0"));
+        setDigit(els.secs, "secs", String(secs).padStart(2, "0"));
       }
 
       updateCountdown();
@@ -1752,10 +1934,17 @@
         tick();
       }
 
-      createHeartRainSystem(document.getElementById("heart-rain-canvas"), () => screenCountdown.classList.contains("active"));
-      createHeartRainSystem(document.getElementById("climax-rain-canvas"), () => screenClimax.classList.contains("active"));
+      createHeartRainSystem(
+        document.getElementById("heart-rain-canvas"),
+        () => screenCountdown.classList.contains("active")
+      );
 
-      /* ---------------- 2. PACING CARTOON ---------------- */
+      createHeartRainSystem(
+        document.getElementById("climax-rain-canvas"),
+        () => screenClimax.classList.contains("active")
+      );
+
+      /* ---------------- 2. PACING & WATCH-CHECKING CARTOON ---------------- */
       const paceLane = document.getElementById("pace-lane");
       const pacerActor = document.getElementById("pacer-actor");
       const pacerBubble = document.getElementById("pacer-bubble");
@@ -1785,12 +1974,21 @@
             pacerActor.classList.remove("checking");
             pacerX += pacerDir * 88 * dt;
 
-            if (pacerX >= maxX || pacerX <= 8 || stateTimer <= 0) {
-              pacerX = Math.max(8, Math.min(maxX, pacerX));
-              if (pacerX >= maxX) pacerDir = -1;
-              else if (pacerX <= 8) pacerDir = 1;
+            if (pacerX >= maxX) {
+              pacerX = maxX;
+              pacerDir = -1;
               pacerState = "checking";
               stateTimer = 1.65;
+              pacerBubble.textContent = watchPhrases[Math.floor(Math.random() * watchPhrases.length)];
+            } else if (pacerX <= 8) {
+              pacerX = 8;
+              pacerDir = 1;
+              pacerState = "checking";
+              stateTimer = 1.65;
+              pacerBubble.textContent = watchPhrases[Math.floor(Math.random() * watchPhrases.length)];
+            } else if (stateTimer <= 0) {
+              pacerState = "checking";
+              stateTimer = 1.5;
               pacerBubble.textContent = watchPhrases[Math.floor(Math.random() * watchPhrases.length)];
             }
           } else {
@@ -1811,7 +2009,7 @@
       }
       requestAnimationFrame(tickPacer);
 
-      /* ---------------- 3. BOW CHALLENGE & FIREWORKS ---------------- */
+      /* ---------------- 3. BOW CHALLENGE & GOLDEN FIREWORKS CLIMAX ---------------- */
       const btnKajDekhi = document.getElementById("btn-kaj-dekhi");
       const challengeLayer = document.getElementById("challenge-layer");
       const challengeHint = document.getElementById("challenge-hint");
@@ -1872,19 +2070,22 @@
         const backX = -Math.cos(aimAngleRad) * (clampedPull * 0.55);
         const backY = -Math.sin(aimAngleRad) * (clampedPull * 0.55);
 
-        bowString.setAttribute("d", `M 32 22 L ${(32 + backX).toFixed(1)} ${(75 + backY).toFixed(1)} L 32 128`);
+        const nockX = 32 + backX;
+        const nockY = 75 + backY;
+        bowString.setAttribute("d", `M 32 22 L ${nockX.toFixed(1)} ${nockY.toFixed(1)} L 32 128`);
+
         bowArrowGroup.style.transformOrigin = "32px 75px";
         bowArrowGroup.style.transform = `translate(${backX.toFixed(1)}px, ${backY.toFixed(1)}px) rotate(${aimAngleDeg.toFixed(1)}deg)`;
       }
 
-      bowRig.addEventListener("pointerdown", (e) => {
+      function onBowPointerDown(e) {
         if (climaxTriggered) return;
         e.preventDefault();
         isDraggingBow = true;
         bowRig.setPointerCapture(e.pointerId);
-      });
+      }
 
-      bowRig.addEventListener("pointermove", (e) => {
+      function onBowPointerMove(e) {
         if (!isDraggingBow || climaxTriggered) return;
         const center = getBowCenter();
         const dx = e.clientX - center.x;
@@ -1898,23 +2099,29 @@
           pullVecY = dy;
         }
         updateBowVisual();
-      });
+      }
 
       function onBowPointerUp(e) {
         if (!isDraggingBow) return;
         isDraggingBow = false;
-        if (bowRig.hasPointerCapture(e.pointerId)) bowRig.releasePointerCapture(e.pointerId);
+        if (bowRig.hasPointerCapture(e.pointerId)) {
+          bowRig.releasePointerCapture(e.pointerId);
+        }
+
         const pullMag = Math.hypot(pullVecX, pullVecY);
         if (pullMag < 16 || climaxTriggered) {
           resetBowVisual();
           return;
         }
+
         const aimAngleRad = Math.atan2(-pullVecY, -pullVecX);
         const power = Math.min(1, pullMag / MAX_PULL);
         resetBowVisual();
         launchArrow(aimAngleRad, power);
       }
 
+      bowRig.addEventListener("pointerdown", onBowPointerDown);
+      bowRig.addEventListener("pointermove", onBowPointerMove);
       bowRig.addEventListener("pointerup", onBowPointerUp);
       bowRig.addEventListener("pointercancel", onBowPointerUp);
 
@@ -1923,6 +2130,7 @@
         const speed = 1150 + power * 750;
         const vx = Math.cos(angleRad) * speed;
         const vy = Math.sin(angleRad) * speed;
+
         let ax = start.x;
         let ay = start.y;
         let prevTime = performance.now();
@@ -1936,6 +2144,7 @@
           }
           const dt = Math.min(0.04, (now - prevTime) / 1000);
           prevTime = now;
+
           ax += vx * dt;
           ay += vy * dt;
 
@@ -1948,6 +2157,7 @@
           const tCx = targetRect.left + targetRect.width * 0.5;
           const tCy = targetRect.top + targetRect.height * 0.5;
           const hitRadius = Math.max(targetRect.width, targetRect.height) * 0.52;
+
           const tipX = ax + Math.cos(angleRad) * 44;
           const tipY = ay + Math.sin(angleRad) * 44;
 
@@ -1965,6 +2175,7 @@
 
           requestAnimationFrame(stepArrow);
         }
+
         requestAnimationFrame(stepArrow);
       }
 
@@ -1976,7 +2187,8 @@
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
           const speed = (90 + Math.random() * 290) * speedScale;
           sparks.push({
-            x, y,
+            x,
+            y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
@@ -2002,12 +2214,9 @@
             autoSkyTimer -= dt;
             if (autoSkyTimer <= 0) {
               autoSkyTimer = 0.42 + Math.random() * 0.45;
-              spawnGoldenFirework(
-                climaxCanvas.width * (0.15 + Math.random() * 0.7),
-                climaxCanvas.height * (0.14 + Math.random() * 0.45),
-                65,
-                0.95
-              );
+              const fx = climaxCanvas.width * (0.15 + Math.random() * 0.7);
+              const fy = climaxCanvas.height * (0.14 + Math.random() * 0.45);
+              spawnGoldenFirework(fx, fy, 65, 0.95);
             }
           }
 
@@ -2015,10 +2224,12 @@
             const p = sparks[i];
             p.history.push({ x: p.x, y: p.y });
             if (p.history.length > 5) p.history.shift();
+
+            p.vy += 125 * dt;
+            p.vx *= 0.985;
+            p.vy *= 0.985;
             p.x += p.vx * dt;
             p.y += p.vy * dt;
-            p.vy += 120 * dt;
-            p.vx *= 0.985;
             p.alpha -= p.decay * dt;
 
             if (p.alpha <= 0) {
@@ -2026,302 +2237,365 @@
               continue;
             }
 
-            climaxCtx.save();
-            climaxCtx.globalAlpha = Math.max(0, p.alpha);
             if (p.history.length > 1) {
               climaxCtx.beginPath();
               climaxCtx.moveTo(p.history[0].x, p.history[0].y);
-              for (let k = 1; k < p.history.length; k++) climaxCtx.lineTo(p.history[k].x, p.history[k].y);
+              for (let k = 1; k < p.history.length; k++) {
+                climaxCtx.lineTo(p.history[k].x, p.history[k].y);
+              }
+              climaxCtx.lineTo(p.x, p.y);
               climaxCtx.strokeStyle = p.color;
+              climaxCtx.globalAlpha = Math.max(0, p.alpha * 0.55);
               climaxCtx.lineWidth = p.size * 0.75;
               climaxCtx.stroke();
             }
-            climaxCtx.fillStyle = p.color;
+
             climaxCtx.beginPath();
             climaxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            climaxCtx.fillStyle = p.color;
+            climaxCtx.globalAlpha = Math.max(0, p.alpha);
+            climaxCtx.shadowBlur = 12;
+            climaxCtx.shadowColor = "#FFD700";
             climaxCtx.fill();
-            climaxCtx.restore();
+            climaxCtx.shadowBlur = 0;
           }
+          climaxCtx.globalAlpha = 1;
         }
+
         requestAnimationFrame(tickGoldenFireworks);
       }
       requestAnimationFrame(tickGoldenFireworks);
 
-      const balloonWords = ["Nihu", "Love", "Surprise", "Happy", "Sweet", "Forever", "Smile", "Special", "Queen", "Magic"];
-      const balloonColors = [
-        ["rgba(255, 77, 136, 0.56)", "rgba(180, 15, 75, 0.62)"],
-        ["rgba(255, 195, 0, 0.52)", "rgba(215, 120, 0, 0.58)"],
-        ["rgba(190, 95, 255, 0.52)", "rgba(115, 30, 195, 0.58)"],
-        ["rgba(65, 195, 255, 0.50)", "rgba(20, 115, 210, 0.56)"]
+      const transparentTints = [
+        ["rgba(255, 182, 213, 0.22)", "rgba(255, 105, 165, 0.08)", "rgba(255, 220, 238, 0.55)"],
+        ["rgba(255, 235, 175, 0.20)", "rgba(255, 215, 0, 0.06)", "rgba(255, 246, 200, 0.55)"],
+        ["rgba(220, 240, 255, 0.18)", "rgba(180, 210, 255, 0.06)", "rgba(240, 248, 255, 0.50)"]
       ];
 
-      function spawnAmbientHeartBalloon() {
+      function createSingleHeartBalloon() {
         if (!screenClimax.classList.contains("active")) return;
-        const size = 56 + Math.floor(Math.random() * 34);
+        const size = Math.round(64 + Math.random() * 28);
+        const [cTop, cBot, strokeCol] = transparentTints[Math.floor(Math.random() * transparentTints.length)];
         const leftPct = 4 + Math.random() * 88;
-        const dur = 7.5 + Math.random() * 4.5;
-        const sway = (Math.random() < 0.5 ? -1 : 1) * (18 + Math.random() * 28);
-        const word = balloonWords[Math.floor(Math.random() * balloonWords.length)];
-        const [c1, c2] = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+        const dur = (7.6 + Math.random() * 4.2).toFixed(2) + "s";
+        const sway = Math.round((Math.random() - 0.5) * 70) + "px";
+        const gradId = `thbg_${Math.random().toString(36).slice(2, 8)}`;
 
-        const wrap = document.createElement("div");
-        wrap.className = "hb-balloon";
-        wrap.style.left = `${leftPct}%`;
-        wrap.style.setProperty("--b-size", `${size}px`);
-        wrap.style.setProperty("--dur", `${dur}s`);
-        wrap.style.setProperty("--sway", `${sway}px`);
-        wrap.innerHTML = `
+        const el = document.createElement("div");
+        el.className = "hb-balloon";
+        el.style.left = `${leftPct}%`;
+        el.style.setProperty("--b-size", `${size}px`);
+        el.style.setProperty("--dur", dur);
+        el.style.setProperty("--sway", sway);
+
+        el.innerHTML = `
           <div class="hb-balloon-body">
-            <svg viewBox="0 0 100 100">
-              <path d="M50 88 C50 88 10 60 10 30 C10 14 22 6 34 6 C41 6 47 10 50 17 C53 10 59 6 66 6 C78 6 90 14 90 30 C90 60 50 88 50 88 Z"
-                fill="${c1}" stroke="${c2}" stroke-width="2.5" />
+            <svg viewBox="0 0 100 95">
+              <defs>
+                <radialGradient id="${gradId}" cx="32%" cy="25%" r="72%">
+                  <stop offset="0%" stop-color="rgba(255, 255, 255, 0.34)" />
+                  <stop offset="48%" stop-color="${cTop}" />
+                  <stop offset="100%" stop-color="${cBot}" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M50 88 C50 88 8 60 8 30 C8 14 20 5 33 5 C41 5 47 10 50 17 C53 10 59 5 67 5 C80 5 92 14 92 30 C92 60 50 88 50 88 Z"
+                fill="url(#${gradId})"
+                stroke="${strokeCol}"
+                stroke-width="2"
+              />
+              <ellipse cx="33" cy="24" rx="7" ry="4" transform="rotate(-28 33 24)" fill="rgba(255, 255, 255, 0.45)" />
             </svg>
-            <span class="hb-balloon-label">${word}</span>
+            <span class="hb-balloon-label">Happy<br/>Birthday</span>
           </div>
           <div class="hb-string"></div>
         `;
-        heartBalloonsLayer.appendChild(wrap);
-        setTimeout(() => wrap.remove(), dur * 1000 + 250);
+
+        heartBalloonsLayer.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, parseFloat(dur) * 1000 + 300);
       }
 
-      const balloonLines = [
-        "HAPPY BIRTHDAY",
-        "TO YOU",
-        "MY DEAR WIFE",
-        "NIHU"
+      const messageLines = [
+        "HAPPY BIRTHDAY TO NIHU",
+        "MANY MANY HAPPY RETURNS OF THE DAY"
       ];
 
-      const charBalloonPalette = [
-        ["#ff4d8d", "#ad0e4b"],
-        ["#ffbe0b", "#d97706"],
-        ["#c084fc", "#7e22ce"],
-        ["#38bdf8", "#0369a1"],
-        ["#fb7185", "#be123c"]
+      const heartCharColors = [
+        ["#ff4d8d", "#9d0238"],
+        ["#ffd000", "#c46200"],
+        ["#ff2a78", "#7a002b"],
+        ["#ff9e00", "#b84a00"],
+        ["#e11d48", "#6b0422"],
+        ["#fbbf24", "#b45309"]
       ];
 
-      function buildBalloonLineElement(lineText) {
+      function buildLineGroup(lineText) {
         const group = document.createElement("div");
         group.className = "balloon-line-group";
-        const totalChars = Math.max(1, lineText.length);
-        const isSmallMobile = window.innerWidth <= 520;
-        const baseSize = isSmallMobile
-          ? Math.max(30, Math.min(44, Math.floor((window.innerWidth * 0.88) / Math.min(totalChars, 10))))
-          : Math.max(40, Math.min(58, Math.floor(760 / Math.max(totalChars, 8))));
 
-        [...lineText].forEach((ch, idx) => {
+        const isLongLine = lineText.length > 26;
+        const baseHeartSize = isLongLine
+          ? Math.max(32, Math.min(44, Math.floor(window.innerWidth / 32)))
+          : Math.max(40, Math.min(58, Math.floor(window.innerWidth / 20)));
+
+        const chars = Array.from(lineText);
+        chars.forEach((ch, idx) => {
           if (ch === " ") {
-            const sp = document.createElement("div");
-            sp.className = "letter-balloon-unit space-gap";
-            group.appendChild(sp);
+            const spacer = document.createElement("div");
+            spacer.className = "letter-balloon-unit space-gap";
+            group.appendChild(spacer);
             return;
           }
-          const [gTop, gBot] = charBalloonPalette[idx % charBalloonPalette.length];
-          const delay = (idx * 0.14).toFixed(2);
+
           const unit = document.createElement("div");
           unit.className = "letter-balloon-unit";
-          unit.style.setProperty("--cdelay", `${delay}s`);
-          unit.innerHTML = `
-            <div class="heart-char-balloon" style="--h-size:${baseSize}px;">
-              <svg viewBox="0 0 100 94">
-                <path d="M50 88 C50 88 8 60 8 29 C8 13 20 5 33 5 C41 5 47 10 50 17 C53 10 59 5 67 5 C80 5 92 13 92 29 C92 60 50 88 50 88 Z"
-                  fill="${gTop}" stroke="${gBot}" stroke-width="3" />
-              </svg>
-              <span class="heart-char-text">${ch}</span>
-            </div>
-            <svg class="curly-string-svg" viewBox="0 0 16 40">
-              <path d="M8 0 Q14 10 8 20 Q2 30 8 40" stroke="#ffe89e" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          unit.style.setProperty("--cdelay", `${(idx * 0.05).toFixed(2)}s`);
+
+          const [c1, c2] = heartCharColors[idx % heartCharColors.length];
+          const gradId = `hcb_${idx}_${Math.random().toString(36).slice(2, 7)}`;
+
+          const heartBody = document.createElement("div");
+          heartBody.className = "heart-char-balloon";
+          heartBody.style.setProperty("--h-size", `${baseHeartSize}px`);
+
+          heartBody.innerHTML = `
+            <svg viewBox="0 0 100 95">
+              <defs>
+                <radialGradient id="${gradId}" cx="32%" cy="26%" r="72%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="26%" stop-color="${c1}" />
+                  <stop offset="100%" stop-color="${c2}" />
+                </radialGradient>
+              </defs>
+              <path
+                d="M50 88 C50 88 8 60 8 30 C8 14 20 5 33 5 C41 5 47 10 50 17 C53 10 59 5 67 5 C80 5 92 14 92 30 C92 60 50 88 50 88 Z"
+                fill="url(#${gradId})"
+                stroke="#fff3b0"
+                stroke-width="3.2"
+              />
             </svg>
+            <span class="heart-char-text">${ch}</span>
           `;
+
+          const curlySvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          curlySvg.setAttribute("class", "curly-string-svg");
+          curlySvg.setAttribute("viewBox", "0 0 16 40");
+          curlySvg.style.setProperty("--cdelay", `${(idx * 0.06).toFixed(2)}s`);
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M 8 0 C 14 7, 2 14, 8 21 C 14 28, 2 34, 8 40");
+          path.setAttribute("fill", "none");
+          path.setAttribute("stroke", "rgba(255, 240, 175, 0.9)");
+          path.setAttribute("stroke-width", "1.7");
+          path.setAttribute("stroke-linecap", "round");
+
+          curlySvg.appendChild(path);
+          unit.appendChild(heartBody);
+          unit.appendChild(curlySvg);
           group.appendChild(unit);
         });
+
         return group;
       }
 
-      function clearBalloonLines() {
-        if (lineLoopTimeout) {
-          clearTimeout(lineLoopTimeout);
-          lineLoopTimeout = null;
+      function runLineByLineLoop(lineIdx = 0) {
+        if (!screenClimax.classList.contains("active")) {
+          lineSequenceRunning = false;
+          return;
         }
-        lineSequenceRunning = false;
-        letterBalloonsStage.innerHTML = "";
-      }
-
-      function runBalloonLinesSequence() {
-        clearBalloonLines();
         lineSequenceRunning = true;
-        let lineIdx = 0;
 
-        function showNextLine() {
-          if (!lineSequenceRunning || !screenClimax.classList.contains("active")) return;
-          letterBalloonsStage.innerHTML = "";
-          const lineEl = buildBalloonLineElement(balloonLines[lineIdx]);
-          letterBalloonsStage.appendChild(lineEl);
-
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              lineEl.classList.add("line-enter");
-            });
-          });
-
+        if (lineIdx >= messageLines.length) {
           lineLoopTimeout = setTimeout(() => {
-            lineEl.classList.remove("line-enter");
-            lineEl.classList.add("line-drift");
-          }, 1450);
-
-          lineLoopTimeout = setTimeout(() => {
-            lineEl.classList.remove("line-drift");
-            lineEl.classList.add("line-exit");
-            lineLoopTimeout = setTimeout(() => {
-              lineIdx = (lineIdx + 1) % balloonLines.length;
-              showNextLine();
-            }, 950);
-          }, 4250);
+            runLineByLineLoop(0);
+          }, 1600);
+          return;
         }
-        showNextLine();
+
+        letterBalloonsStage.innerHTML = "";
+        const group = buildLineGroup(messageLines[lineIdx]);
+        letterBalloonsStage.appendChild(group);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            group.classList.add("line-enter");
+            setTimeout(() => {
+              if (!group.parentNode) return;
+              group.classList.add("line-drift");
+            }, 950);
+          });
+        });
+
+        const holdDuration = lineIdx === 0 ? 3100 : 3500;
+
+        lineLoopTimeout = setTimeout(() => {
+          group.classList.remove("line-drift");
+          group.classList.add("line-exit");
+
+          setTimeout(() => {
+            if (group.parentNode) group.parentNode.removeChild(group);
+            lineLoopTimeout = setTimeout(() => {
+              runLineByLineLoop(lineIdx + 1);
+            }, 700);
+          }, 850);
+        }, holdDuration);
       }
 
       function triggerHeartClimax() {
         if (climaxTriggered) return;
         climaxTriggered = true;
+
         challengeLayer.classList.add("hidden");
 
-        const rect = targetHeartBox.getBoundingClientRect();
-        const cx = rect.left + rect.width * 0.5;
-        const cy = rect.top + rect.height * 0.5;
-
-        spawnGoldenFirework(cx, cy, 110, 1.25);
         rushingHeart.classList.remove("rush-active");
         void rushingHeart.offsetWidth;
         rushingHeart.classList.add("rush-active");
 
         setTimeout(() => {
-          spawnGoldenFirework(window.innerWidth * 0.5, window.innerHeight * 0.45, 130, 1.35);
+          const cx = window.innerWidth * 0.5;
+          const cy = window.innerHeight * 0.45;
+          spawnGoldenFirework(cx, cy, 110, 1.25);
+          spawnGoldenFirework(cx * 0.65, cy * 0.85, 70, 1.0);
+          spawnGoldenFirework(cx * 1.35, cy * 0.85, 70, 1.0);
           fireworkLoopActive = true;
-          if (!balloonRainInterval) {
-            for (let i = 0; i < 6; i++) setTimeout(spawnAmbientHeartBalloon, i * 240);
-            balloonRainInterval = setInterval(spawnAmbientHeartBalloon, 950);
+
+          for (let i = 0; i < 12; i++) {
+            setTimeout(createSingleHeartBalloon, i * 160);
           }
-          runBalloonLinesSequence();
-          letsForwardWrap.classList.add("visible");
-        }, 560);
+          balloonRainInterval = setInterval(createSingleHeartBalloon, 520);
+
+          if (!lineSequenceRunning) {
+            runLineByLineLoop(0);
+          }
+
+          setTimeout(() => {
+            letsForwardWrap.classList.add("visible");
+          }, 900);
+        }, 480);
       }
 
       function resetClimaxState() {
         climaxTriggered = false;
         fireworkLoopActive = false;
-        clearBalloonLines();
-        if (balloonRainInterval) {
-          clearInterval(balloonRainInterval);
-          balloonRainInterval = null;
-        }
+        lineSequenceRunning = false;
+        clearTimeout(lineLoopTimeout);
+        clearInterval(balloonRainInterval);
         heartBalloonsLayer.innerHTML = "";
-        sparks.length = 0;
-        climaxCtx.clearRect(0, 0, climaxCanvas.width, climaxCanvas.height);
+        letterBalloonsStage.innerHTML = "";
+        letsForwardWrap.classList.remove("visible");
+        rushingHeart.classList.remove("rush-active");
         challengeLayer.classList.remove("hidden");
         challengeHint.textContent = "নিচের কোণ থেকে তীর পিছে টেনে ছেড়ে উপরের কোণের লাভে মারো! 🎯💘";
         resetBowVisual();
-        flyingArrowSvg.style.display = "none";
-        rushingHeart.classList.remove("rush-active");
-        letsForwardWrap.classList.remove("visible");
       }
 
       btnKajDekhi.addEventListener("click", () => {
-        resetClimaxState();
-        showScreen(screenClimax);
+        enterSurpriseClimax();
       });
 
-      /* ---------------- 4. ENVELOPE -> PAPER -> BANGLA LETTER ---------------- */
+      /* ---------------- 4. ENVELOPE -> UNFOLD PAPER -> HANDWRITING BANGLA ---------------- */
       const envelopeWrap = document.getElementById("envelope-wrap");
       const paperSheet = document.getElementById("paper-sheet");
+      const handwritingLines = Array.from(document.querySelectorAll("#paper-sheet .handwriting-line"));
       const letterNextWrap = document.getElementById("letter-next-wrap");
       const btnCholoSamne = document.getElementById("btn-cholo-samne");
-      const handwritingLines = Array.from(document.querySelectorAll(".handwriting-line"));
 
       let letterTimers = [];
-      let typingCancelled = false;
+      let letterTypingCancelled = false;
 
       function clearLetterTimers() {
-        typingCancelled = true;
-        letterTimers.forEach((id) => clearTimeout(id));
+        letterTypingCancelled = true;
+        letterTimers.forEach((t) => clearTimeout(t));
         letterTimers = [];
       }
 
-      function typeSingleLine(lineEl, text, charDelay, onDone) {
-        lineEl.innerHTML = "";
+      function typeLineSlowly(lineEl, fullText, onComplete) {
+        lineEl.textContent = "";
         const caret = document.createElement("span");
         caret.className = "writing-caret";
         lineEl.appendChild(caret);
 
+        const chars = Array.from(fullText);
         let i = 0;
-        const chars = Array.from(text);
 
-        function step() {
-          if (typingCancelled) return;
+        function stepChar() {
+          if (letterTypingCancelled) return;
           if (i < chars.length) {
             caret.insertAdjacentText("beforebegin", chars[i]);
             i++;
-            const pause = (chars[i - 1] === "।" || chars[i - 1] === ",") ? charDelay * 2.4 : charDelay;
-            const t = setTimeout(step, pause);
-            letterTimers.push(t);
+            const delay = chars[i - 1] === " " ? 38 : 68;
+            const tm = setTimeout(stepChar, delay);
+            letterTimers.push(tm);
           } else {
-            caret.remove();
-            if (onDone) onDone();
+            if (caret.parentNode) caret.parentNode.removeChild(caret);
+            if (typeof onComplete === "function") onComplete();
           }
         }
-        step();
+
+        stepChar();
       }
 
-      function startLetterSequence() {
+      function startEnvelopeAndPaperLetter() {
         clearLetterTimers();
-        typingCancelled = false;
+        letterTypingCancelled = false;
 
         envelopeWrap.classList.remove("open", "done");
         paperSheet.classList.remove("emerged");
         letterNextWrap.classList.remove("visible");
-        handwritingLines.forEach((ln) => { ln.innerHTML = ""; });
+        handwritingLines.forEach((el) => {
+          el.textContent = "";
+        });
 
         const t1 = setTimeout(() => {
-          if (typingCancelled) return;
+          if (letterTypingCancelled) return;
           envelopeWrap.classList.add("open");
         }, 450);
 
         const t2 = setTimeout(() => {
-          if (typingCancelled) return;
+          if (letterTypingCancelled) return;
           envelopeWrap.classList.add("done");
           paperSheet.classList.add("emerged");
         }, 1250);
 
         const t3 = setTimeout(() => {
-          if (typingCancelled) return;
-          let lineIndex = 0;
+          if (letterTypingCancelled) return;
 
-          function typeNextLine() {
-            if (typingCancelled) return;
-            if (lineIndex >= handwritingLines.length) {
-              const tDone = setTimeout(() => {
-                if (!typingCancelled) letterNextWrap.classList.add("visible");
+          function writeNext(idx) {
+            if (letterTypingCancelled) return;
+            if (idx >= handwritingLines.length) {
+              const btnTm = setTimeout(() => {
+                if (!letterTypingCancelled) {
+                  letterNextWrap.classList.add("visible");
+                }
               }, 450);
-              letterTimers.push(tDone);
+              letterTimers.push(btnTm);
               return;
             }
-            const currentLine = handwritingLines[lineIndex];
-            const fullText = currentLine.getAttribute("data-text") || "";
-            lineIndex++;
-            typeSingleLine(currentLine, fullText, 46, () => {
-              const tPause = setTimeout(typeNextLine, 260);
-              letterTimers.push(tPause);
+
+            const lineEl = handwritingLines[idx];
+            const text = lineEl.getAttribute("data-text") || "";
+            typeLineSlowly(lineEl, text, () => {
+              paperSheet.scrollTop = paperSheet.scrollHeight;
+              const gapTm = setTimeout(() => writeNext(idx + 1), 240);
+              letterTimers.push(gapTm);
             });
           }
-          typeNextLine();
-        }, 2150);
+
+          writeNext(0);
+        }, 2050);
 
         letterTimers.push(t1, t2, t3);
       }
 
       btnLetsForward.addEventListener("click", () => {
-        resetClimaxState();
+        fireworkLoopActive = false;
+        lineSequenceRunning = false;
+        clearTimeout(lineLoopTimeout);
+        clearInterval(balloonRainInterval);
         showScreen(screenLetter);
-        startLetterSequence();
+        startEnvelopeAndPaperLetter();
       });
 
       btnCholoSamne.addEventListener("click", () => {
@@ -2329,267 +2603,588 @@
         showScreen(screenChoice);
       });
 
-      /* ---------------- 5. CHOICE & LAST YEAR VIDEOS ---------------- */
+      /* ---------------- 5. CHOICE & LAST YEAR MEMORIES VIDEOS ---------------- */
+      function extractDriveId(raw) {
+        if (!raw) return "";
+        const s = raw.trim();
+        const match = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        return match ? match[1] : s;
+      }
+
+      function buildVideoCardElement(item, fallbackTitle) {
+        const card = document.createElement("div");
+        card.className = "video-card";
+
+        const frame = document.createElement("div");
+        frame.className = "video-frame";
+
+        const cleanId = extractDriveId(item.fileId || item.driveLink || "");
+        const directUrl = (item.src || item.url || "").trim();
+
+        if (cleanId) {
+          const previewUrl = `https://drive.google.com/file/d/${cleanId}/preview`;
+          frame.innerHTML = `
+            <iframe
+              src="${previewUrl}"
+              allow="autoplay; fullscreen; encrypted-media"
+              allowfullscreen
+            ></iframe>
+          `;
+          card.appendChild(frame);
+
+          const cap = document.createElement("div");
+          cap.className = "video-caption";
+          cap.textContent = item.title || fallbackTitle;
+          card.appendChild(cap);
+          return card;
+        }
+
+        if (directUrl) {
+          const vid = document.createElement("video");
+          vid.src = directUrl;
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          frame.appendChild(vid);
+        } else {
+          frame.innerHTML = `
+            <div style="color:#ffccd9;font-family:'Hind Siliguri',sans-serif;font-size:0.86rem;">
+              <strong>ভিডিও স্লট খালি</strong>
+            </div>
+          `;
+        }
+
+        card.appendChild(frame);
+
+        const cap = document.createElement("div");
+        cap.className = "video-caption";
+        cap.textContent = item.title || fallbackTitle;
+        card.appendChild(cap);
+
+        return card;
+      }
+
+      const MEMORY_VIDEOS = [
+        { title: "স্মৃতি ১", fileId: "1_3i3qlO5VCm92d01qYvusdOhpO2uvP2W" },
+        { title: "স্মৃতি ২", fileId: "1Bi7H3xCIhumAhwnvHYik84qrluc2FKKv" },
+        { title: "স্মৃতি ৩", fileId: "1ZlAhA0q56NPg_hj_Vgo5inQd_mNUr5uu" }
+      ];
+
+      const videoListEl = document.getElementById("video-list");
       const btnSriticharon = document.getElementById("btn-sriticharon");
       const btnSkipForward = document.getElementById("btn-skip-forward");
       const btnBackToChoice = document.getElementById("btn-back-to-choice");
       const btnMemoriesSkip = document.getElementById("btn-memories-skip");
-      const videoListEl = document.getElementById("video-list");
 
-      const lastYearVideos = [
-        {
-          title: "গত বছরের সৃতি ১",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link"
-        },
-        {
-          title: "গত বছরের সৃতি ২",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link"
-        },
-        {
-          title: "গত বছরের সৃতি ৩",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link"
-        }
-      ];
-
-      function renderLastYearVideos() {
+      function renderMemoryVideos() {
         videoListEl.innerHTML = "";
-        lastYearVideos.forEach((v) => videoListEl.appendChild(createVideoCardElement(v)));
+        MEMORY_VIDEOS.forEach((item, index) => {
+          videoListEl.appendChild(buildVideoCardElement(item, `স্মৃতি ${index + 1}`));
+        });
       }
 
+      renderMemoryVideos();
+
       btnSriticharon.addEventListener("click", () => {
-        renderLastYearVideos();
         showScreen(screenMemories);
       });
 
-      btnBackToChoice.addEventListener("click", () => showScreen(screenChoice));
-      btnSkipForward.addEventListener("click", () => showScreen(screenNextChoice));
-      btnMemoriesSkip.addEventListener("click", () => showScreen(screenNextChoice));
+      btnBackToChoice.addEventListener("click", () => {
+        showScreen(screenChoice);
+      });
 
-      /* ---------------- 6 & 7. "পুরনো আমি" (4 VIDEOS) ---------------- */
+      /* ---------------- 6, 7 & 8. "পুরনো আমি", CLOSING OPTIONS & 8 HEART FOLDERS ---------------- */
+      const OLD_ME_VIDEOS = [
+        { title: "পুরনো আমি ১", fileId: "13ej1KhWM02sFnsmAnWoIyA-IZG7LgGV6" },
+        { title: "পুরনো আমি ২", fileId: "1LMRTrXcTuWHmUNgEIZGAuganDco_-U50" },
+        { title: "পুরনো আমি ৩", fileId: "1PnDb-pygX-ok9mb8iG9GzQKP7oNhEBrX" },
+        { title: "পুরনো আমি ৪", fileId: "1V1LZO9aIblqlP5WBbXAo_-cRfxf8f7PK" }
+      ];
+
+      const KUAKATA_PHOTO_IDS = [
+        "1xkf4Tjqygah0krH0tZXCDMR8ynIsYn1L",
+        "1YT_EvMnOzAb22-g-A9oCgaHnWJY2OQrR",
+        "1Fo68R0X89B94oObB6_iqMF74XSF9l1bg",
+        "10VXTWA-zB2_soqOfE_Eqj1J02_lgE0Eg",
+        "1cKRRA-CyXD3NtSx1i9JCHyQsgwXtzuo_",
+        "1oYqLP0FKUVdJEgBVPM01JsR1uXaRRidC",
+        "1-bFDJPZYZwbM1TU0v3UfOf1HDdnrDAT2",
+        "14g2HIXTZm7NXIribAq3vtgtyCvAO1LaM",
+        "1yrQiscviZrBZDHXcq9FlNu1yN6GLZq3h",
+        "1NiK24yrjpK7KUtr8Qe4RpYN57s26h7GS",
+        "1JWs8jcG34VPbLP-DUuYMvl-n1US35R7f",
+        "1TCh1VJFsTJJv5s2aZrtuF5qkLO8iF3Gn",
+        "1hJLiLohj2NEbDBPaU8OgJ4plEvvJXCbR",
+        "1l2O-ZDl_e67qCQJZjgYLY9SeZF1NrF81",
+        "1XXmCLCtoFuS0rIDhj_w2BHIUCT-SZ_rq",
+        "1F3v3B2YH4QneeQR9MA_MJsyjAFIQcxwN",
+        "1e9iBoSf2B1wFiVJ3xU9o7KKanGhXc9rf",
+        "191zlnsvGOyvi44oE_ufYWjHp3htB3UOe",
+        "1KRfnAXiNWU_vr20B19HWWdaWL00DlHwh",
+        "1Kz1lphUl07PtB44jExastfObtyf6v9ZP",
+        "1RwVP3OQvpSPrN_KN3XpjBQ433FZOegzV",
+        "1fbauBQutWzDDkrST-YJB4Fc51CZPVgfw",
+        "1OJqHv9Hk0mGzjKGqPzeFEN5x5htREX3v",
+        "1Rb2e1JTtnG2oXGDu6qrkLBWIOVWmKNri",
+        "1XiHUF33t5VSeZDnyi8gUJHZcgYGhVw82",
+        "1JfR9ojFCe9RPHs8bLvL2iAUQsT7UDSN3",
+        "13pZwX_fCq_Pwv3Xf9B3SSEWB6gj23GZz",
+        "1lTb9XMlHp0D-_WmZxCAONiw4TXLrcWaW",
+        "1iqwy2MMQLBn6dTo7VQIUTKIrLsVeKfCW",
+        "1rmxiL37LiJ5yVLUqwg6UE2XNBrOqaKiI",
+        "1E_v1D4IBD47mU_U2B4vxp9nfUwUUDPFL",
+        "1oD1NLrBvOxazF5zklMixOfT7qMceJsxs",
+        "1U0EIjxnJIr5e330GFtaFoBSqlOGHeUuy",
+        "1c9TRFxc20UwtVaJvs5iUWyWrQ7-Y_wa2",
+        "14HZCyhmRkr-uQGBZiQ_TAT-B_i0glxcW",
+        "1ZUxZHGgsFSDM5V9MwUBI16mrdY-38cYp",
+        "1TiR9hy9QRPfOGCjwPc0SbasYjHX9xLaL",
+        "10bQxIeOxIx_AohtXoZFOOcX2vkwVjXhs",
+        "15kRybhfsEZreBLA4kNCABm7U0iHhDluq",
+        "19lP_qYRhrlwYyzBN49gtfyqPfjDLPuYm",
+        "1IgM6IYpRdW12ngbPfuV00OiPOlpMPt8x",
+        "1T_qcjxyR8SlJ5lIZsYIKEeGQLnZnXVHX",
+        "1RL_-b54_U6QsDkVIc55WQ99mgohIaW8Y",
+        "1OcoxRE33YJqSbbTD6RzeszBZgWBFFFJg",
+        "1iULBTV44gUCa_YGmeDPot09iaP6m5VsS",
+        "1RjjL4uoA07hN50LKmqvKdNupEZbV-HeX",
+        "1uhl6xHnpBVUxCz_fjtJNsYdU7IaQtQKG",
+        "1jYyj8J6v6qAZWLjQEqDzyppsJm95Diox",
+        "1PJlYpswZyaOa7QQz21iOFCP_KSuM7gAZ",
+        "1AIDLWsNG5wk9bN9xPPy1FkrpuhiSz0Sx",
+        "1yhVyaB4dGD3RjRkJpls7xl6sSugxX_VO",
+        "1UlH13-PEjUqyy29mPSZoRb33cqkCKNPi",
+        "1Vv3ZCZ4XV5-9u4NK8BcslBlDgukv3r1R",
+        "1dIZ9WYXHqMN70PBlxjQEzp8xm3VJfZbw",
+        "1bHnnXEIHqKgqCP66SJgQ6tcG0aXX7ncL",
+        "1zPKwemhouiPvhE_ukKpAG5kYpgZ2xFkh",
+        "1iwLQcscdj7MqAYx21dAjR9vfwo0ANTOj",
+        "1tYNrcS6CMy0mDgr85_WytaJu1i6sepGh"
+      ];
+
+      const RICKSHAW_PHOTO_IDS = [
+        "1WZ-4NsDB2enfCiWZigGNXUKwapUF0O1O",
+        "1k95NtVWvFdCB5WaHO0wnZ5UyauUvUF88",
+        "1vXIzam7OM0Afh_wKRYiIjJ4CZTnZA-i-",
+        "1SFNT2XgHy4D6oZl4vg9YJY7BQOBxYZ3Y",
+        "174ecKJ2cLU-4wDl8ze5UPBwwjIy1zh3m",
+        "1ihH0_2tUN3pFSk7zmpi01_KXWhxUtRR6",
+        "1QZQamUJ7zK3BhEsa8su_OL65Uh2sPBLI",
+        "1CGKj35FMQbx73z227w8vOmQPyXqlyS4J",
+        "1FD0mExZubuNRjYncTl0bxEOycrOftaD_",
+        "1SnAG7hAHkfn0yB6l2kfZPZ2wVz-HIzYm",
+        "15rpkXcxi7NHrdmTFTbrIQ9IBe8oY-UDX",
+        "1Vu3mnVqUBVnu2HvUKcnOQ8PokidqNyPI",
+        "1hIgQBq1IDiZd3nn-GaGrrJNNImXBIY5f",
+        "1vtWimMyPnV6gJkS3J86HSlB6rGNJF0Ho",
+        "18FL0ZzxFfXq2NcTlIJIFDogtrv06YDWM",
+        "1VuFz4dQ_gGbz-pddRACy-usXoBlYbMCe",
+        "1DenJR4VGOrCwWXsPfqZTzMgv6bnUH7Pm",
+        "1Z-5q3yxOj07lUW6SFOLiI-t6IGlIBw9W",
+        "1RagPM2dGzkl3mINZOM1YbhggoexzmuwP"
+      ];
+
+      const HANGOUT_BANGLES_PHOTO_IDS = [
+        "1UCmXneEjMhE0VrgB4gakWEDKGzqvn4Cd",
+        "17AuUmNb80eqXZ4fGWYjoTIqIVvLTMVlp",
+        "1sPbnoaEkspv18eQDazqUW2-IU15xfNwx",
+        "1xrydjVTmUxIaOkFptIPTRDO1thGgyb3f",
+        "1i5H0P4HDyy4XNnwgxSUXtAh5kLLSQX2E"
+      ];
+
+      const NABANNA_PHOTO_IDS = [
+        "1Rzys-iXJ8E8dgit3-8qg05msTIUve5f5",
+        "1Pl3RQzv7GgflRoBj2hr9ZiOzy6cpZk6h",
+        "1tHo2z_Yp60IxCewpZRnqeWuPMiKGNB5N",
+        "190FAV8tFfWGYopjqrvIHYDFieS5TQGMB",
+        "1umDzRpo4xfMGDMo-Xdn3qQNN_WZnRIF1"
+      ];
+
+      const ORDINARY_SPECIAL_PHOTO_IDS = [
+        "19sbzo9ujTKVK4fr4ex56ywMPT37Gjoqt",
+        "1iKxqiAikvbeVsZJmTseXY2EJqV2sw2jD",
+        "1GWJSlSLb5RNRYLJn2B0PsdxdLSf7oGwh"
+      ];
+
+      const MEHENDI_DAY_PHOTO_IDS = [
+        "1atmCQKgy8AqnwRlYxBgQrrRtad6zpz7r",
+        "153-i5SYrknNJqhdjdKCb4JABhXNsqKO_",
+        "1leRTTQ3pZ1IsY-D39L3cqy53QZ7clRkT",
+        "1p6_hKt3MrleU8JrJzGv8QM2oMT4D6Rur",
+        "1fYXwIhmg9QQjdWBC6HmLXbzk-K7vxDD6"
+      ];
+
+      const QUEEN_PHOTOGRAPHY_IDS = [
+        "1-Cb5J6xTSfQoX5-DP277JcO-oyyRZaUQ",
+        "1xI2PwDGJvKTSy9gXC7EY8glGWB9bPNCU",
+        "18b7CFwT_IUD_7STTWqC79I0guK2FFKRT",
+        "1Yi_sLGRZFNWVVDPln38Woh4Fp-jRmgBq",
+        "1Qo_NbQ1otNepEKhP0iGONlEJ1QV0HC6F",
+        "131CC3DwHyoIO4wNCPiPRRQp-0OMZdJwI",
+        "1EEFc9QvKEKDRuZDWlzkiZ7iwXuD0AnN7",
+        "1YPIZXvbbP3srbdmYRTyOSprZxNquy7c8",
+        "19K-F34TeHyZAcBF_3L2C2Lg52YwW4YY9",
+        "1uJ8YwFWkxAYaOU-ZjWAPLvk0nxL-ocA-",
+        "1bAiYEwBsRyEMirosVVMH3ZQxVQYLxuVX",
+        "1g2gK661f2GjgHxyLb2XVhx6O9oMEXCjC",
+        "18GVg30pGcBrUlV4csXzAI1Q01CpPbPAj",
+        "1o5XWA-QyVGlRRQKEKbTtAiumFdVx1E74",
+        "11xwDm9VFQyins2kN-l4ZK83YZzoVqUv3",
+        "1HemwZMvMwJLvw_BkrSxUm_gMZR6rL9UT",
+        "11aDEdolrZwBOMHTfVeWQjpCY_uP9xnvh",
+        "13apqDcFTRJCzgxK2P8MFTUUFIzwLhYq2",
+        "100LtVgIpiMhHSuj4A04-2wlFcTZ9vKkv",
+        "1wmF8j66hIm0BiTKFt6aY3XB65HsrbDGx",
+        "1NbaUsg6xYaPmIfuJ5_eB364rKhNWg0ef",
+        "1UWm_WCQstA_SQnOxbCNQ5h88R536SJ9U",
+        "1LphcvXJuLHMq-s9930wlDVlBY5aXRGZB",
+        "1U5ek9vUDvJT2usAOuK7mMzXbzYTHwWNI",
+        "1-YZ0F55lNyqyNNgLOrTZtq3Z6sYIp5BD",
+        "1W_ollWaYADt-KWRQymW9oAonJkUI-rNC",
+        "10npWUqmyudZZdJvDcpQelsFihzGb15zI",
+        "1kBVVEdgf0V9UlPD1pxpT5edjHbcJWJTn",
+        "1U6-ObB1NZRYBCE6kAXbGyyCBddNyeFRp",
+        "1kKp_VgWDLvljNU848jXtMIg7xJBR1aFJ",
+        "1FywdjrH40v5Oxwltstv5vmMrFHeFJtVG",
+        "1bSbgT6daUZUzMM_iFvo10WknNv6c_coX",
+        "1wtEgxhQ46PFMq2Prz92xrNHgV-PYPJ23",
+        "11NMeSNTGj9TBu-wfKBsckT7xRbZOtWru",
+        "19zzmsL_ZomPFj94pz__-0ns2OJh9vMpQ",
+        "1S0-gcx52M4lcCxV7x7SIK1eUJsKIPbGK",
+        "1w13VSfljLRQLuLoyzPdbyXo9g08oC5su",
+        "1osrLGBr5Id22ucgHofVVRiCCoEkdU7fP",
+        "1Bpa9MzxvpF-BiUHViaef6IThyT0v4PGD",
+        "17gi8T121ZY0h0-7m5-otcOPvTJDGqShq",
+        "11tyuTI54m1mg2X5p04qeoavXf8KlI_OI"
+      ];
+
+      const MY_FAVORITE_FLOWER_IDS = [
+        "1DJER00wYaRSvz-oUlv3F5OqVQO1NjyZd",
+        "1Vw2yAB1UEBcV6uI79uSdEfgdcgpYnQ24",
+        "1atiahwcLJiWZ_foyiiqht2MJLIs_HSvz",
+        "1a2wDDs2nKu4hPVkKagiO1m2ofZW_osGO",
+        "1TJ4PdwkhSb3XTN0FW11K85QnkeaqN4dn",
+        "1b262kZnpOG44C8Mz7V6NboprIYZdrRpI",
+        "1SPkIf-BGNop7gFsvRcUDbUsquNGAeTxj",
+        "12ReV_IGpbdMXYP_1FoANQMWwLINI2IyR",
+        "1y1o6gCH8mjb9ntnAiRf-oOgAwrr5aoTM",
+        "1AFeNT_7AmxHDfxmuXx-sfhkhxaan_CHI",
+        "15np9X1vvZqUIjZQKwcF6wcQU_Obtex0V",
+        "10_TWTwzRCBr0xhxPG6jDXBpDiKPH7CYj",
+        "12POShz58M-FpiYgGacQ1P5zexvTAZWaq",
+        "10k0cyKJumtJF7ewfw2co4ZEV3hqK2h6d",
+        "1GWLKpEocqHHw_PLNZAcxnxBOUgjW0Hbd",
+        "1eN9cZD7MnZ_azx75s501vytFr9Xi4v2j",
+        "1E4wXWroHADqupBZV_i1J-JZdwI97Df2n",
+        "1dz25eFsdMCqBbjMOpkMmeFPLs05n60o6",
+        "1pXW742KyHN9kX-IxKkOfykdcrAYKmki8",
+        "149tDhZ06IrAwoh1FbU0z4CO3DaYo25Q9",
+        "1gzZC75DHB9JeaL4md0xynxbKiTo_2O4x",
+        "1QhxsAGyf-5Pr-TPkW8A2VUkMuqoeV6En",
+        "1vkEU8tjfogn8A8WkEMq_8bq0cN1Lf9ID",
+        "1RC23mTvAYuaGw4A4bE0yxwpjICJa6oa3",
+        "1U3EGZTK4WwI9WHXHShnvkyTDh83_8Old",
+        "1OMsPbAvwjmELUh2sysbb-i51NIfBM7BQ",
+        "1KooSq3ped5GBZsXvKszWuZqJOiBUW28l",
+        "1LhLSt4BPyP8_acu-JY1QFEmERTVLpWhf",
+        "13xtjPeqQC2hn0_0CycvCWqBQPJPhcbgM",
+        "1VZwvynhHQxy97TiTAY513vyk_KxUjy6u",
+        "1JHUY6RgGI8H-GiMFjptv2vqGaqPzzjLL",
+        "1av9z3kYbnWE1YIqVB4Vc7ZZ-IPzfjG5S",
+        "1YRrApmlEtN26ye7eEfMNWZ4Zynl_1P5j",
+        "1xSd0efD4OOWs5sBzDYWl3hUcA_6LktzS",
+        "1PQdOn6wgBmf0wb50XDeNERWT0Bq0g3px",
+        "1MajiKdNwR4bBTaxW21YPtdDHE0uH0woE",
+        "1nwnz5qnkiKaeNgay9WQ1TwR6qRjkTkIV",
+        "12sf0K34jOGc-dPztVasZkvdFuq-_ZvVo",
+        "1ILqlSYWnLxFgJSgv9mJD0iiHMcYc-jEB",
+        "1qWpgv0ZcuA___OAdP-uF5t6gaI__4t9x",
+        "1sI7H1yNhWqIEaxRuQk7GyD2ZiMSf_z-p",
+        "1AINyIodioaIn9Dd-26Yk5JuERY0VCkrM",
+        "1nyj0c-tE6C88uQohpXzWMa_k7ICUOMiP",
+        "1hOzvv76QHuJRXUu2kZUto8XG7wBvylNx",
+        "1nj5tfxZdqZy9gzbkoUP4MRWADm453vFX",
+        "1yXcXue70GQW49i5XBUARs-RITvda_MQj",
+        "1xw3sSbLW2XlTBlHE1J4yFW5GhisJEzMr",
+        "1Q7UPxAbSKJ1XW1DZGiqIwMxF8SeCewy4",
+        "16fpBeYtVCwLyLnZJJTaHdfTPBRLjjg8h"
+      ];
+
+      // All 8 memory albums as individual heart-shaped folders
+      const MEMORY_HEART_FOLDERS = [
+        {
+          id: "kuakata",
+          title: "৩০/১২/২০২৫ আমাদের কুয়াকাটা",
+          photoIds: KUAKATA_PHOTO_IDS,
+          videoIds: []
+        },
+        {
+          id: "rickshaw",
+          title: "১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন",
+          photoIds: RICKSHAW_PHOTO_IDS,
+          videoIds: [
+            "1A28d6404L0M6u3lN78d2tP6-B9kL3W9v",
+            "1B39e7515M1N7v4mO89e3uQ7-C0lM4X0w"
+          ]
+        },
+        {
+          id: "hangout-bangles",
+          title: "১৭/১২/২৫- আমাদের হ্যাং আউট(তোমায় প্রথম চুরি কিনে পরিয়ে দেয়া)",
+          photoIds: HANGOUT_BANGLES_PHOTO_IDS,
+          videoIds: []
+        },
+        {
+          id: "nabanna",
+          title: "২৬/০৩/২৫ - আমাদের নবান্ন ভ্রমন",
+          photoIds: NABANNA_PHOTO_IDS,
+          videoIds: []
+        },
+        {
+          id: "ordinary-special",
+          title: "সাধারন দিনের অসাধারন সৃতিসমূহ",
+          photoIds: ORDINARY_SPECIAL_PHOTO_IDS,
+          videoIds: []
+        },
+        {
+          id: "mehendi-day",
+          title: "ঈদের আগের মেহেন্দি ডে",
+          photoIds: MEHENDI_DAY_PHOTO_IDS,
+          videoIds: []
+        },
+        {
+          id: "queen-photography",
+          title: "এক রানীর চিত্রগ্রাফি",
+          photoIds: QUEEN_PHOTOGRAPHY_IDS,
+          videoIds: []
+        },
+        {
+          id: "favorite-flower",
+          title: "আমার প্রিয় ফুল",
+          photoIds: MY_FAVORITE_FLOWER_IDS,
+          videoIds: []
+        }
+      ];
+
+      const oldMeVideoListEl = document.getElementById("old-me-video-list");
+      const heartFoldersOverviewEl = document.getElementById("heart-folders-overview");
+      const heartFoldersGridEl = document.getElementById("heart-folders-grid");
+      const heartFolderDetailViewEl = document.getElementById("heart-folder-detail-view");
+      const activeFolderTitleEl = document.getElementById("active-folder-title");
+      const activeFolderPhotosGridEl = document.getElementById("active-folder-photos-grid");
+      const btnFolderDetailBack = document.getElementById("btn-folder-detail-back");
+
+      const photoLightboxModal = document.getElementById("photo-lightbox-modal");
+      const photoLightboxImg = document.getElementById("photo-lightbox-img");
+      const photoLightboxDriveLink = document.getElementById("photo-lightbox-drive-link");
+      const btnClosePhotoLightbox = document.getElementById("btn-close-photo-lightbox");
+
       const btnPuronoAmi = document.getElementById("btn-purono-ami");
       const btnSamneJai = document.getElementById("btn-samne-jai");
       const btnBackFromNextChoice = document.getElementById("btn-back-from-next-choice");
       const btnOldMeBack = document.getElementById("btn-old-me-back");
       const btnOldMeForward = document.getElementById("btn-old-me-forward");
-      const oldMeVideoListEl = document.getElementById("old-me-video-list");
-
-      const oldMeVideos = [
-        {
-          title: "পুরনো আমি ১",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
-        },
-        {
-          title: "পুরনো আমি ২",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
-        },
-        {
-          title: "পুরনো আমি ৩",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
-        },
-        {
-          title: "পুরনো আমি ৪",
-          streamUrl: "",
-          thumbUrl: "",
-          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
-        }
-      ];
+      const btnClosingBack = document.getElementById("btn-closing-back");
+      const btnOpenAmaderSriti = document.getElementById("btn-open-amader-sriti");
+      const btnGoNextPage = document.getElementById("btn-go-next-page");
+      const btnFoldersBackToClosing = document.getElementById("btn-folders-back-to-closing");
+      const btnFoldersToNextPage = document.getElementById("btn-folders-to-next-page");
+      const btnFinalBack = document.getElementById("btn-final-back");
+      const btnRestartFromStart = document.getElementById("btn-restart-from-start");
 
       function renderOldMeVideos() {
         oldMeVideoListEl.innerHTML = "";
-        oldMeVideos.forEach((v) => oldMeVideoListEl.appendChild(createVideoCardElement(v)));
+        for (let i = 0; i < 4; i++) {
+          const item = OLD_ME_VIDEOS[i] || { title: `পুরনো আমি ${i + 1}`, fileId: "", src: "" };
+          oldMeVideoListEl.appendChild(buildVideoCardElement(item, `পুরনো আমি ${i + 1}`));
+        }
       }
 
-      btnBackFromNextChoice.addEventListener("click", () => showScreen(screenChoice));
-      btnPuronoAmi.addEventListener("click", () => {
-        renderOldMeVideos();
-        showScreen(screenOldMe);
+      function openPhotoLightbox(thumbUrl, watchUrl) {
+        photoLightboxImg.src = thumbUrl;
+        photoLightboxDriveLink.href = watchUrl;
+        photoLightboxModal.classList.add("open");
+      }
+
+      btnClosePhotoLightbox.addEventListener("click", () => {
+        photoLightboxModal.classList.remove("open");
+        photoLightboxImg.src = "";
       });
-      btnOldMeBack.addEventListener("click", () => showScreen(screenNextChoice));
 
-      /* ---------------- 8. "আমাদের সৃতি" HEART FOLDERS & GALLERIES ---------------- */
-      const heartFoldersGrid = document.getElementById("heart-folders-grid");
-      const folderDetailBox = document.getElementById("folder-detail-box");
-      const folderDetailHeading = document.getElementById("folder-detail-heading");
-      const folderPhotosGrid = document.getElementById("folder-photos-grid");
-      const folderVideosGrid = document.getElementById("folder-videos-grid");
-      const btnCloseFolderDetail = document.getElementById("btn-close-folder-detail");
-      const screen8MainFooter = document.getElementById("screen8-main-footer");
-      const btnOurMemoriesBack = document.getElementById("btn-our-memories-back");
-      const btnRestartFromStart = document.getElementById("btn-restart-from-start");
-
-      const memoryFolders = [
-        {
-          title: "৩০/১২/২০২৫ আমাদের কুয়াকাটা",
-          driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link",
-          photos: [],
-          videos: [
-            { title: "ভিডিও ১", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link" },
-            { title: "ভিডিও ২", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link" }
-          ]
-        },
-        {
-          title: "১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন",
-          driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link",
-          photos: [],
-          videos: []
-        },
-        {
-          title: "১৭/১২/২৫- আমাদের হ্যাং আউট(তোমায় প্রথম চুরি কিনে পরিয়ে দেয়া)",
-          driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link",
-          photos: [],
-          videos: [
-            { title: "হ্যাং আউট ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link" }
-          ]
-        },
-        {
-          title: "২৬/০৩/২৫ - আমাদের নবান্ন ভ্রমন",
-          driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link",
-          photos: [],
-          videos: [
-            { title: "নবান্ন ভ্রমণ ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link" }
-          ]
-        },
-        {
-          title: "সাধারন দিনের অসাধারন সৃতিসমূহ",
-          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link",
-          photos: [],
-          videos: [
-            { title: "সাধারণ দিনের ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" }
-          ]
-        },
-        {
-          title: "ঈদের আগের মেহেন্দি ডে",
-          driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link",
-          photos: [],
-          videos: [
-            { title: "মেহেন্দি ডে ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link" }
-          ]
-        },
-        {
-          title: "এক রানীর চিত্রগ্রাফি",
-          driveUrl: "https://drive.google.com/drive/folders/1Uemic0Or0KE34rgy-jk18sSe-THl85iF?usp=drive_link",
-          photos: [],
-          videos: []
-        },
-        {
-          title: "আমার প্রিয় ফুল",
-          driveUrl: "https://drive.google.com/drive/folders/1nAA19bZdG4YDcO5wNs8apUdqxrlMMg4F?usp=drive_link",
-          photos: [],
-          videos: []
+      photoLightboxModal.addEventListener("click", (e) => {
+        if (e.target === photoLightboxModal) {
+          photoLightboxModal.classList.remove("open");
+          photoLightboxImg.src = "";
         }
-      ];
+      });
 
-      function openFolderDetail(folder) {
-        heartFoldersGrid.style.display = "none";
-        screen8MainFooter.style.display = "none";
-        folderDetailBox.classList.add("active");
-        folderDetailHeading.textContent = folder.title;
-
-        folderPhotosGrid.innerHTML = "";
-        folder.photos.forEach((src) => {
+      // Render folder gallery with no individual captions/notes under photos
+      function renderFolderMediaGrid(containerEl, photoIds, altPrefix, videoIds = []) {
+        containerEl.innerHTML = "";
+        photoIds.forEach((rawId, index) => {
           const card = document.createElement("div");
-          card.className = "folder-photo-card";
+          card.className = "video-card";
+
+          const frame = document.createElement("div");
+          frame.className = "video-frame photo-frame";
+          frame.style.cursor = "pointer";
+
+          const cleanId = extractDriveId(rawId);
+          const watchUrl = `https://drive.google.com/file/d/${cleanId}/view?usp=sharing`;
+          const thumbUrl = `https://drive.google.com/thumbnail?id=${cleanId}&sz=w1000`;
+
           const img = document.createElement("img");
-          img.src = src;
-          img.alt = folder.title;
+          img.src = thumbUrl;
+          img.alt = `${altPrefix} ${index + 1}`;
           img.loading = "lazy";
-          card.appendChild(img);
-          card.addEventListener("click", () => openPhotoModal(src, folder.title, folder.driveUrl));
-          folderPhotosGrid.appendChild(card);
+          img.onerror = function () {
+            frame.innerHTML = `
+              <iframe
+                src="https://drive.google.com/file/d/${cleanId}/preview"
+                loading="lazy"
+              ></iframe>
+            `;
+          };
+          frame.appendChild(img);
+
+          frame.addEventListener("click", () => {
+            openPhotoLightbox(thumbUrl, watchUrl);
+          });
+
+          card.appendChild(frame);
+          containerEl.appendChild(card);
         });
 
-        folderVideosGrid.innerHTML = "";
-        folder.videos.forEach((v) => {
-          folderVideosGrid.appendChild(createVideoCardElement(v));
+        (videoIds || []).forEach((vId, vIdx) => {
+          containerEl.appendChild(
+            buildVideoCardElement({ title: `ভিডিও ${vIdx + 1}`, fileId: vId }, `ভিডিও ${vIdx + 1}`)
+          );
         });
-
-        if (folder.photos.length === 0 && folder.videos.length === 0) {
-          const emptyCard = document.createElement("div");
-          emptyCard.className = "video-card";
-          emptyCard.innerHTML = `<div class="video-card-title">এই ফোল্ডারের সব ছবি ও ভিডিও গুগল ড্রাইভে রয়েছে</div>`;
-          const driveBtn = document.createElement("a");
-          driveBtn.className = "btn-card-drive";
-          driveBtn.textContent = "ড্রাইভে খুলুন";
-          driveBtn.href = folder.driveUrl;
-          driveBtn.target = "_blank";
-          driveBtn.rel = "noopener noreferrer";
-          emptyCard.appendChild(driveBtn);
-          folderVideosGrid.appendChild(emptyCard);
-        }
       }
 
-      function closeFolderDetail() {
-        folderDetailBox.classList.remove("active");
-        heartFoldersGrid.style.display = "grid";
-        screen8MainFooter.style.display = "flex";
+      function showHeartFoldersOverview() {
+        heartFolderDetailViewEl.style.display = "none";
+        activeFolderPhotosGridEl.innerHTML = "";
+        heartFoldersOverviewEl.style.display = "flex";
+        screenOurMemoriesFolders.scrollTop = 0;
       }
 
-      function renderHeartFolders() {
-        heartFoldersGrid.innerHTML = "";
-        closeFolderDetail();
+      function openHeartFolder(folder) {
+        heartFoldersOverviewEl.style.display = "none";
+        activeFolderTitleEl.textContent = folder.title;
+        renderFolderMediaGrid(activeFolderPhotosGridEl, folder.photoIds, folder.title, folder.videoIds);
+        heartFolderDetailViewEl.style.display = "block";
+        screenOurMemoriesFolders.scrollTop = 0;
+      }
 
-        memoryFolders.forEach((folder) => {
-          const item = document.createElement("div");
-          item.className = "heart-folder-item";
+      function renderHeartFoldersGrid() {
+        heartFoldersGridEl.innerHTML = "";
+        MEMORY_HEART_FOLDERS.forEach((folder, idx) => {
+          const card = document.createElement("div");
+          card.className = "heart-folder-card";
 
-          const titleEl = document.createElement("div");
-          titleEl.className = "heart-folder-title";
-          titleEl.textContent = folder.title;
+          const titleAbove = document.createElement("div");
+          titleAbove.className = "heart-folder-title-above";
+          titleAbove.textContent = folder.title;
 
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "heart-folder-btn";
-          btn.innerHTML = `
+          const totalCount = folder.photoIds.length + (folder.videoIds ? folder.videoIds.length : 0);
+          const countLabel = folder.videoIds && folder.videoIds.length > 0
+            ? `ছবি ও ভিডিও<br/>(${totalCount}টি)`
+            : `ছবি দেখুন<br/>(${totalCount}টি)`;
+
+          const gradId = `folderHeartGrad_${idx}`;
+          const heartBtn = document.createElement("button");
+          heartBtn.type = "button";
+          heartBtn.className = "heart-shape-folder-btn";
+          heartBtn.setAttribute("aria-label", folder.title);
+          heartBtn.innerHTML = `
             <svg viewBox="0 0 200 185">
               <defs>
-                <linearGradient id="folderHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff6b9d" />
-                  <stop offset="55%" stop-color="#e61965" />
-                  <stop offset="100%" stop-color="#94073d" />
+                <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff6699" />
+                  <stop offset="55%" stop-color="#e11d48" />
+                  <stop offset="100%" stop-color="#880e4f" />
                 </linearGradient>
               </defs>
-              <path d="M100 172 C100 172 16 118 16 58 C16 28 39 10 64 10 C81 10 94 20 100 34 C106 20 119 10 136 10 C161 10 184 28 184 58 C184 118 100 172 100 172 Z"
-                fill="url(#folderHeartGrad)" stroke="#ffd700" stroke-width="4" />
+              <path
+                d="M100 172 C100 172 16 118 16 58 C16 28 39 10 64 10 C81 10 94 20 100 34 C106 20 119 10 136 10 C161 10 184 28 184 58 C184 118 100 172 100 172 Z"
+                fill="url(#${gradId})"
+                stroke="#ffd700"
+                stroke-width="4.5"
+              />
             </svg>
-            <span class="heart-folder-count">খুলুন 💖</span>
+            <span class="heart-folder-inner-label">${countLabel}</span>
           `;
-          btn.addEventListener("click", () => openFolderDetail(folder));
 
-          item.appendChild(titleEl);
-          item.appendChild(btn);
-          heartFoldersGrid.appendChild(item);
+          heartBtn.addEventListener("click", () => {
+            openHeartFolder(folder);
+          });
+
+          card.appendChild(titleAbove);
+          card.appendChild(heartBtn);
+          heartFoldersGridEl.appendChild(card);
         });
       }
 
-      btnCloseFolderDetail.addEventListener("click", closeFolderDetail);
+      renderOldMeVideos();
+      renderHeartFoldersGrid();
 
-      btnSamneJai.addEventListener("click", () => {
-        renderHeartFolders();
-        showScreen(screenOurMemories);
+      btnFolderDetailBack.addEventListener("click", showHeartFoldersOverview);
+
+      function goToNextChoicePage() {
+        showScreen(screenNextChoice);
+      }
+
+      btnSkipForward.addEventListener("click", goToNextChoicePage);
+      btnMemoriesSkip.addEventListener("click", goToNextChoicePage);
+
+      btnBackFromNextChoice.addEventListener("click", () => {
+        showScreen(screenChoice);
       });
 
-      btnOldMeForward.addEventListener("click", () => {
-        renderHeartFolders();
-        showScreen(screenOurMemories);
+      btnPuronoAmi.addEventListener("click", () => {
+        showScreen(screenOldMe);
       });
 
-      btnOurMemoriesBack.addEventListener("click", () => showScreen(screenNextChoice));
+      btnOldMeBack.addEventListener("click", () => {
+        showScreen(screenNextChoice);
+      });
+
+      function openClosingSection() {
+        showScreen(screenClosingSection);
+      }
+
+      btnSamneJai.addEventListener("click", openClosingSection);
+      btnOldMeForward.addEventListener("click", openClosingSection);
+
+      btnClosingBack.addEventListener("click", () => {
+        showScreen(screenNextChoice);
+      });
+
+      btnOpenAmaderSriti.addEventListener("click", () => {
+        showHeartFoldersOverview();
+        showScreen(screenOurMemoriesFolders);
+      });
+
+      btnGoNextPage.addEventListener("click", () => {
+        showScreen(screenNextFinal);
+      });
+
+      btnFoldersBackToClosing.addEventListener("click", () => {
+        showHeartFoldersOverview();
+        openClosingSection();
+      });
+
+      btnFoldersToNextPage.addEventListener("click", () => {
+        showHeartFoldersOverview();
+        showScreen(screenNextFinal);
+      });
+
+      btnFinalBack.addEventListener("click", () => {
+        openClosingSection();
+      });
 
       btnRestartFromStart.addEventListener("click", () => {
-        clearLetterTimers();
-        resetClimaxState();
+        showHeartFoldersOverview();
         showScreen(screenCountdown);
       });
     })();
