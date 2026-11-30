@@ -1963,7 +1963,7 @@
     </div>
 
     <div class="bottom-action-bar">
-      <button id="btn-kaj-dekhi" class="btn-preview" type="button">কাজ দেখি</button>
+     <button id="btn-preview" class="btn-preview" type="button" style="display: none;">কাজ দেখি</button>
     </div>
   </section>
 
@@ -2333,7 +2333,18 @@
           sc.scrollTop = 0;
         });
       }
+const btnPreviewAction = document.getElementById("btn-preview");
+      const UNLOCK_TEXT = "শুরু করি চলোওওওওওওওও...";
 
+      function syncCountdownActionButton(isUnlocked) {
+        if (!btnPreviewAction) return;
+        if (isUnlocked) {
+          btnPreviewAction.style.display = "inline-flex";
+          btnPreviewAction.textContent = UNLOCK_TEXT;
+        } else {
+          btnPreviewAction.style.display = "none";
+        }
+      }
       /* ---------------- 1. COUNTDOWN & HEART RAIN ---------------- */
       const targetDate = new Date(2026, 11, 1, 0, 0, 0, 0).getTime();
       const els = {
@@ -2367,6 +2378,7 @@
         const diff = targetDate - now;
 
         if (diff <= 0) {
+          syncCountdownActionButton(true);
           setDigit(els.days, "days", "00");
           setDigit(els.hours, "hours", "00");
           setDigit(els.mins, "mins", "00");
@@ -2383,7 +2395,7 @@
           }
           return;
         }
-
+syncCountdownActionButton(false);
         const totalSecs = Math.floor(diff / 1000);
         const days = Math.floor(totalSecs / 86400);
         const hours = Math.floor((totalSecs % 86400) / 3600);
