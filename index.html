@@ -2380,18 +2380,47 @@ if (btnPreviewAction) {
         resetClimaxState();
         showScreen(screenClimax);
       }
+let autoMovedToClimax = false;
 
+      function goToClimaxSafely() {
+        try {
+          if (typeof resetClimaxState === "function") {
+            resetClimaxState();
+          }
+        } catch (e) {}
+
+        if (typeof screenClimax !== "undefined" && screenClimax && typeof showScreen === "function") {
+          showScreen(screenClimax);
+        }
+      }
+
+      if (btnPreviewAction) {
+        btnPreviewAction.addEventListener("click", () => {
+          goToClimaxSafely();
+        });
+      }
+
+      function updateCountdown() {
+        // ... তোমার ২য় কোড (if (diff <= 0) অংশ) এখানে আছে ...
+            }
       function updateCountdown() {
         const now = Date.now();
         const diff = targetDate - now;
 
         if (diff <= 0) {
-          
+        if (diff <= 0) {
           setDigit(els.days, "days", "00");
           setDigit(els.hours, "hours", "00");
           setDigit(els.mins, "mins", "00");
           setDigit(els.secs, "secs", "00");
           if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
+
+          if (!autoMovedToClimax) {
+            autoMovedToClimax = true;
+            setTimeout(() => {
+              goToClimaxSafely();
+            }, 600);
+          }
           return;
         }
 
