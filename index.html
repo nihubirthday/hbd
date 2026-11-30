@@ -9,14 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark-1: #06040a;
-      --bg-dark-2: #0e0716;
-      --bg-dark-3: #1a0924;
       --gold: #ffd700;
-      --gold-light: #fff1a8;
-      --gold-deep: #ff9f1c;
       --rose: #ff3b7f;
-      --rose-soft: #ff85b3;
     }
 
     * {
@@ -642,7 +636,7 @@
       white-space: nowrap;
     }
 
-    /* ==================== SCREEN 3: ENVELOPE -> PAPER -> BANGLA LETTER ==================== */
+    /* ==================== SCREEN 3: LETTER ==================== */
     #screen-letter {
       display: flex;
       flex-direction: column;
@@ -935,6 +929,7 @@
       margin-bottom: 24px;
     }
 
+    /* পুরনো আমি-র মতো থাম্বলাইন কার্ড */
     .video-card {
       background: rgba(255, 255, 255, 0.05);
       border: 1.2px solid rgba(255, 215, 0, 0.32);
@@ -944,12 +939,6 @@
       flex-direction: column;
       gap: 10px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .video-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 215, 0, 0.65);
     }
 
     .photo-card-thumb {
@@ -967,6 +956,13 @@
       cursor: pointer;
     }
 
+    .photo-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .video-thumb-overlay {
       display: flex;
       flex-direction: column;
@@ -979,12 +975,12 @@
     }
 
     .play-circle-btn {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background: linear-gradient(135deg, #ff2e79, #ffd700);
       color: #1c0524;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -994,7 +990,7 @@
 
     .video-card-title {
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #fff6fa;
       text-align: center;
@@ -1008,7 +1004,7 @@
 
     .btn-card-play {
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #1f0526;
       background: linear-gradient(135deg, #ffd700, #ff9f1c);
@@ -1017,14 +1013,11 @@
       padding: 7px 10px;
       cursor: pointer;
       text-align: center;
-      transition: transform 0.15s ease;
     }
-
-    .btn-card-play:hover { transform: scale(1.03); }
 
     .btn-card-drive {
       font-family: 'Hind Siliguri', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #fff;
       background: rgba(255, 59, 127, 0.28);
@@ -1033,12 +1026,6 @@
       padding: 7px 10px;
       text-decoration: none;
       text-align: center;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-card-drive:hover {
-      transform: scale(1.03);
-      background: rgba(255, 59, 127, 0.45);
     }
 
     .heart-folders-grid {
@@ -1146,10 +1133,7 @@
       border-radius: 14px;
       padding: 8px;
       cursor: pointer;
-      transition: transform 0.18s ease;
     }
-
-    .folder-photo-card:hover { transform: scale(1.02); }
 
     .folder-photo-card img {
       width: 100%;
@@ -1507,14 +1491,14 @@
     </div>
   </section>
 
-  <!-- ==================== LIGHTBOX / VIDEO PLAYER MODAL ==================== -->
+  <!-- ==================== LIGHTBOX / ON-SITE VIDEO PLAYER MODAL ==================== -->
   <div id="media-modal" class="media-modal">
     <div class="media-modal-box">
       <img id="modal-img" alt="Memory" style="display:none;" />
       <video id="modal-video" controls playsinline style="display:none;"></video>
       <div id="modal-caption" class="media-modal-caption"></div>
       <div class="media-modal-actions">
-        <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-card-drive" style="display:none;">গুগল ড্রাইভে দেখুন</a>
+        <a id="modal-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-card-drive" style="display:none;">ড্রাইভে খুলুন</a>
         <button id="btn-close-modal" class="btn-back-choice" type="button">বন্ধ করুন</button>
       </div>
     </div>
@@ -1546,7 +1530,7 @@
         allScreens.forEach((sc) => sc.classList.toggle("active", sc === targetScreen));
       }
 
-      /* ---------------- MEDIA MODAL (PHOTO & VIDEO) ---------------- */
+      /* ---------------- MEDIA MODAL (ON-SITE VIDEO & PHOTO + DRIVE LINK) ---------------- */
       const mediaModal = document.getElementById("media-modal");
       const modalImg = document.getElementById("modal-img");
       const modalVideo = document.getElementById("modal-video");
@@ -1590,7 +1574,7 @@
           modalVideo.pause();
           modalVideo.removeAttribute("src");
           modalVideo.style.display = "none";
-          modalCaption.textContent = `${videoItem.title} — গুগল ড্রাইভে খুলতে নিচের "গুগল ড্রাইভে দেখুন" বাটনে চাপ দিন।`;
+          modalCaption.textContent = `${videoItem.title} — সাইটে প্লে করার জন্য ভিডিওর সরাসরি লিংক (streamUrl) বসাও, অথবা "ড্রাইভে খুলুন"-এ চাপ দাও।`;
         }
 
         mediaModal.classList.add("open");
@@ -1607,6 +1591,7 @@
         if (e.target === mediaModal) closeMediaModal();
       });
 
+      /* পুরনো আমি-র মতো থাম্বলাইন কার্ড + সাইটে প্লে ও ড্রাইভে খোলার আলাদা বাটন */
       function createVideoCardElement(item) {
         const card = document.createElement("div");
         card.className = "video-card";
@@ -1614,21 +1599,26 @@
         const thumb = document.createElement("div");
         thumb.className = "photo-card-thumb";
 
-        const overlay = document.createElement("div");
-        overlay.className = "video-thumb-overlay";
+        if (item.thumbUrl) {
+          const img = document.createElement("img");
+          img.src = item.thumbUrl;
+          img.alt = item.title;
+          thumb.appendChild(img);
+        } else {
+          const overlay = document.createElement("div");
+          overlay.className = "video-thumb-overlay";
+          const playCircle = document.createElement("div");
+          playCircle.className = "play-circle-btn";
+          playCircle.textContent = "▶";
+          overlay.appendChild(playCircle);
+          thumb.appendChild(overlay);
+        }
 
-        const playCircle = document.createElement("div");
-        playCircle.className = "play-circle-btn";
-        playCircle.textContent = "▶";
-
-        const label = document.createElement("div");
-        label.className = "video-card-title";
-        label.textContent = item.title;
-
-        overlay.appendChild(playCircle);
-        overlay.appendChild(label);
-        thumb.appendChild(overlay);
         thumb.addEventListener("click", () => openVideoModal(item));
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "video-card-title";
+        titleEl.textContent = item.title;
 
         const actions = document.createElement("div");
         actions.className = "video-card-actions";
@@ -1636,12 +1626,12 @@
         const btnPlay = document.createElement("button");
         btnPlay.type = "button";
         btnPlay.className = "btn-card-play";
-        btnPlay.textContent = "▶ ভিডিও প্লে";
+        btnPlay.textContent = "▶ সাইটে প্লে";
         btnPlay.addEventListener("click", () => openVideoModal(item));
 
         const btnDrive = document.createElement("a");
         btnDrive.className = "btn-card-drive";
-        btnDrive.textContent = "গুগল ড্রাইভে দেখুন";
+        btnDrive.textContent = "ড্রাইভে খুলুন";
         btnDrive.href = item.driveUrl || "#";
         btnDrive.target = "_blank";
         btnDrive.rel = "noopener noreferrer";
@@ -1650,6 +1640,7 @@
         actions.appendChild(btnDrive);
 
         card.appendChild(thumb);
+        card.appendChild(titleEl);
         card.appendChild(actions);
         return card;
       }
@@ -2346,9 +2337,24 @@
       const videoListEl = document.getElementById("video-list");
 
       const lastYearVideos = [
-        { title: "গত বছরের সৃতি ১", driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link" },
-        { title: "গত বছরের সৃতি ২", driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link" },
-        { title: "গত বছরের সৃতি ৩", driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link" }
+        {
+          title: "গত বছরের সৃতি ১",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link"
+        },
+        {
+          title: "গত বছরের সৃতি ২",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link"
+        },
+        {
+          title: "গত বছরের সৃতি ৩",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link"
+        }
       ];
 
       function renderLastYearVideos() {
@@ -2374,10 +2380,30 @@
       const oldMeVideoListEl = document.getElementById("old-me-video-list");
 
       const oldMeVideos = [
-        { title: "পুরনো আমি ১", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" },
-        { title: "পুরনো আমি ২", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" },
-        { title: "পুরনো আমি ৩", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" },
-        { title: "পুরনো আমি ৪", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" }
+        {
+          title: "পুরনো আমি ১",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
+        },
+        {
+          title: "পুরনো আমি ২",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
+        },
+        {
+          title: "পুরনো আমি ৩",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
+        },
+        {
+          title: "পুরনো আমি ৪",
+          streamUrl: "",
+          thumbUrl: "",
+          driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link"
+        }
       ];
 
       function renderOldMeVideos() {
@@ -2403,42 +2429,20 @@
       const btnOurMemoriesBack = document.getElementById("btn-our-memories-back");
       const btnRestartFromStart = document.getElementById("btn-restart-from-start");
 
-      function driveImg(id) {
-        return `https://lh3.googleusercontent.com/d/${id}=w1000`;
-      }
-
-      const kuakataPhotoIds = [
-        "10s6_a5o3nY9lH-Z552i97a5g3k7l9m2n",
-        "11t7_b6p4oZ0mI-A663j08b6h4m0o3p",
-        "12u8_c7q5pA1nJ-B774k19c7i5n1p4q",
-        "13v9_d8r6qB2oK-C885l20d8j6o2q5r",
-        "14w0_e9s7rC3pL-D996m31e9k7p3r6s",
-        "15x1_f0t8sD4qM-E007n42f0l8q4s7t"
-      ];
-
-      const rickshawPhotoIds = [
-        "1aB2cD3eF4gH5iJ6kL7mN8oP9qR0sT1u",
-        "1bC3dE4fG5hI6jK7lM8nO9pQ0rS1tU2v",
-        "1cD4eF5gH6iJ7kL8mN9oP0qR1sT2uV3w",
-        "1dE5fG6hI7jK8lM9nO0pQ1rS2tU3vW4x",
-        "1eF6gH7iJ8kL9mN0oP1qR2sT3uV4wX5y",
-        "1fG7hI8jK9lM0nO1pQ2rS3tU4vW5xY6z"
-      ];
-
       const memoryFolders = [
         {
           title: "৩০/১২/২০২৫ আমাদের কুয়াকাটা",
           driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link",
-          photos: kuakataPhotoIds.map(driveImg),
+          photos: [],
           videos: [
-            { title: "ভিডিও ১", driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link" },
-            { title: "ভিডিও ২", driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link" }
+            { title: "ভিডিও ১", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link" },
+            { title: "ভিডিও ২", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link" }
           ]
         },
         {
           title: "১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন",
           driveUrl: "https://drive.google.com/drive/folders/1psNy-IjDF88Jss761Q9URHRARkhrTSwF?usp=drive_link",
-          photos: rickshawPhotoIds.map(driveImg),
+          photos: [],
           videos: []
         },
         {
@@ -2446,7 +2450,7 @@
           driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link",
           photos: [],
           videos: [
-            { title: "হ্যাং আউট ভিডিও", driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link" }
+            { title: "হ্যাং আউট ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1jQZXba97t_6PNLgzYqQjyCQ68mYBy4N2?usp=drive_link" }
           ]
         },
         {
@@ -2454,7 +2458,7 @@
           driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link",
           photos: [],
           videos: [
-            { title: "নবান্ন ভ্রমণ ভিডিও", driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link" }
+            { title: "নবান্ন ভ্রমণ ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1L-P5taWZ_LQP4-GeBput65mQp_yQnjOX?usp=drive_link" }
           ]
         },
         {
@@ -2462,7 +2466,7 @@
           driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link",
           photos: [],
           videos: [
-            { title: "সাধারণ দিনের ভিডিও", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" }
+            { title: "সাধারণ দিনের ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1X5pcRgKc4aOJ17HsGWRsZiLejtSR1HEY?usp=drive_link" }
           ]
         },
         {
@@ -2470,7 +2474,7 @@
           driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link",
           photos: [],
           videos: [
-            { title: "মেহেন্দি ডে ভিডিও", driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link" }
+            { title: "মেহেন্দি ডে ভিডিও", streamUrl: "", thumbUrl: "", driveUrl: "https://drive.google.com/drive/folders/1yHe8zPPl8lfBMTSWPvc6JXxGXABu8ljq?usp=drive_link" }
           ]
         },
         {
@@ -2517,7 +2521,7 @@
           emptyCard.innerHTML = `<div class="video-card-title">এই ফোল্ডারের সব ছবি ও ভিডিও গুগল ড্রাইভে রয়েছে</div>`;
           const driveBtn = document.createElement("a");
           driveBtn.className = "btn-card-drive";
-          driveBtn.textContent = "গুগল ড্রাইভ ফোল্ডার খুলুন";
+          driveBtn.textContent = "ড্রাইভে খুলুন";
           driveBtn.href = folder.driveUrl;
           driveBtn.target = "_blank";
           driveBtn.rel = "noopener noreferrer";
