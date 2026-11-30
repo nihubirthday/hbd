@@ -1963,7 +1963,7 @@
     </div>
 
     <div class="bottom-action-bar">
-     <button id="btn-preview" class="btn-preview" type="button" style="display: none;">কাজ দেখি</button>
+     <button id="btn-preview" class="btn-preview" type="button">কাজ দেখি</button>
     </div>
   </section>
 
@@ -2334,27 +2334,17 @@
         });
       }
 const btnPreviewAction = document.getElementById("btn-preview");
-      const UNLOCK_TEXT = "শুরু করি চলোওওওওওওওও...";
+const btnPreviewAction = document.getElementById("btn-preview");
 
-      function syncCountdownActionButton(isUnlocked) {
-        if (!btnPreviewAction) return;
-        if (isUnlocked) {
-          btnPreviewAction.style.display = "inline-flex";
-          btnPreviewAction.textContent = UNLOCK_TEXT;
-        } else {
-          btnPreviewAction.style.display = "none";
-        }
-      }
-
-      if (btnPreviewAction) {
-        btnPreviewAction.addEventListener("click", () => {
-          if (typeof enterSurpriseClimax === "function") {
-            enterSurpriseClimax();
-          } else if (typeof screenClimax !== "undefined" && screenClimax) {
-            showScreen(screenClimax);
-          }
-        });
-      }
+if (btnPreviewAction) {
+  btnPreviewAction.addEventListener("click", () => {
+    if (typeof enterSurpriseClimax === "function") {
+      enterSurpriseClimax();
+    } else if (typeof screenClimax !== "undefined" && screenClimax) {
+      showScreen(screenClimax);
+    }
+  });
+}
       /* ---------------- 1. COUNTDOWN & HEART RAIN ---------------- */
       const targetDate = new Date(2026, 11, 1, 0, 0, 0, 0).getTime();
       const els = {
@@ -2393,7 +2383,7 @@ const btnPreviewAction = document.getElementById("btn-preview");
         const diff = targetDate - now;
 
         if (diff <= 0) {
-          syncCountdownActionButton(true);
+          
           setDigit(els.days, "days", "00");
           setDigit(els.hours, "hours", "00");
           setDigit(els.mins, "mins", "00");
@@ -2401,8 +2391,6 @@ const btnPreviewAction = document.getElementById("btn-preview");
           if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
           return;
         }
-
-        syncCountdownActionButton(false);
 
         const totalSecs = Math.floor(diff / 1000);
         const days = Math.floor(totalSecs / 86400);
