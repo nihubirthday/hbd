@@ -1418,6 +1418,266 @@
         max-height: 72dvh;
       }
     }
+    @media (max-width: 600px) {
+      .balloon-line-group {
+        gap: 3px;
+        width: 98vw;
+      }
+
+      .curly-string-svg {
+        height: 26px;
+      }
+
+      #bow-rig {
+        width: 124px;
+        height: 124px;
+        bottom: 14px;
+        left: 12px;
+      }
+
+      #target-heart-box {
+        width: 84px;
+        height: 78px;
+        top: 64px;
+        right: 14px;
+      }
+
+      .paper-sheet {
+        padding: 18px 16px;
+        max-height: 72dvh;
+      }
+    }
+
+    /* ==================== FARMAN WITH PULLABLE CORD ==================== */
+    .farman-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 28px;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(212, 163, 73, 0.14), transparent 56%),
+        linear-gradient(165deg, #070309 0%, #170817 55%, #050207 100%);
+      overflow-y: auto;
+    }
+
+    .farman-stage {
+      width: min(680px, 95vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      position: relative;
+    }
+
+    .farman-tied-bundle {
+      position: relative;
+      width: min(330px, 84vw);
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.5s ease;
+    }
+
+    .farman-tied-bundle.untied {
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .farman-roll-body {
+      width: 100%;
+      height: 98px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #4f1111 0%, #8c1f1f 25%, #b52d2d 50%, #8c1f1f 75%, #470e0e 100%);
+      border: 2px solid #d4a349;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.75), inset 0 0 22px rgba(255, 220, 130, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .farman-rod {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7d5614, #f5d178, #b58326, #f5d178, #6e4b10);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .farman-rod.top-rod { top: 2px; }
+    .farman-rod.bottom-rod { bottom: 2px; }
+
+    .farman-seal-badge {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff2c2;
+      background: rgba(55, 8, 8, 0.65);
+      border: 1px solid rgba(255, 215, 120, 0.55);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .farman-cord-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .farman-cord-band {
+      width: 14px;
+      height: 104px;
+      background: repeating-linear-gradient(
+        45deg,
+        #e8c26d,
+        #e8c26d 5px,
+        #b88428 5px,
+        #b88428 10px
+      );
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .farman-cord-pull {
+      position: absolute;
+      right: 18px;
+      top: 52%;
+      transform: translateY(-10%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .farman-cord-pull:active {
+      cursor: grabbing;
+    }
+
+    .cord-knot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff0b3, #c9922b);
+      border: 1.5px solid #5e3d06;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .cord-tail {
+      width: 4px;
+      height: 54px;
+      background: linear-gradient(to bottom, #f0c975, #b57e22);
+      border-radius: 0 0 6px 6px;
+      transform-origin: top center;
+      animation: cordSway 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes cordSway {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(7deg); }
+    }
+
+    .cord-hint {
+      margin-top: 6px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffe8a3;
+      background: rgba(16, 6, 12, 0.85);
+      border: 1px solid rgba(255, 215, 120, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .farman-unrolled-sheet {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      max-height: 70dvh;
+      overflow-y: auto;
+      border-radius: 14px;
+      border: 2.5px solid #d9ab52;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(56, 6, 6, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(45, 4, 4, 0.4), transparent 50%),
+        linear-gradient(180deg, #871c1c 0%, #6b1414 52%, #520d0d 100%);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.85), inset 0 0 45px rgba(28, 3, 3, 0.65);
+      transform-origin: top center;
+      animation: farmanUnrollAnim 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .farman-unrolled-sheet.open {
+      display: flex;
+    }
+
+    @keyframes farmanUnrollAnim {
+      0% {
+        opacity: 0;
+        transform: scaleY(0.06);
+      }
+      100% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    }
+
+    .farman-sheet-roll {
+      height: 14px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, #7d5614, #f5d178, #b58326, #f5d178, #6e4b10);
+    }
+
+    .farman-letter-paper {
+      padding: clamp(20px, 4.5vw, 34px);
+      font-family: 'Noto Serif Bengali', 'Hind Siliguri', serif;
+    }
+
+    .farman-p {
+      font-size: clamp(0.98rem, 2.7vw, 1.18rem);
+      line-height: 1.95;
+      font-weight: 600;
+      font-style: italic;
+      color: #f5dfb0;
+      text-shadow: 1px 1px 2px rgba(24, 2, 2, 0.85);
+      margin-bottom: 12px;
+      letter-spacing: 0.25px;
+    }
+
+    .farman-love-line {
+      text-align: center;
+      font-size: clamp(1.15rem, 3vw, 1.38rem);
+      font-weight: 700;
+      color: #ffd97d;
+      margin-top: 14px;
+    }
+
+    .farman-author-line {
+      text-align: right;
+      font-size: clamp(1.1rem, 2.9vw, 1.32rem);
+      font-weight: 700;
+      color: #ffe8a3;
+      margin-top: 8px;
+    }
+
+    .farman-bottom-action {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+  </style>
   </style>
 </head>
 <body>
@@ -1746,17 +2006,47 @@
     </div>
   </section>
 
-  <!-- ==================== FINAL NEXT PAGE ==================== -->
-  <section id="screen-next-final" class="screen" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 16px; background: radial-gradient(circle at 50% 25%, rgba(255, 215, 0, 0.14), transparent 58%), linear-gradient(160deg, #06030b 0%, #160722 55%, #050208 100%); text-align:center;">
-    <div class="choice-card">
-      <h2 class="choice-title">পরবর্তী পেজ ✨</h2>
-      <p class="choice-sub">শুভ জন্মদিন প্রিয় নিহু। তোমার আগামীর প্রতিটি দিন হোক আনন্দে ও শান্তিতে ভরা। 💖</p>
-      <div class="choice-buttons">
-        <button id="btn-final-back" class="btn-choice-skip" type="button">পেছনে যাও</button>
-        <button id="btn-restart-from-start" class="btn-choice-memory" type="button">শুরুতে ফিরে যাও</button>
+ <section id="screen-next-final" class="screen farman-screen">
+    <div class="farman-stage">
+      <!-- সুতা দিয়ে বাঁধা অবস্থার রোল -->
+      <div id="farman-tied-bundle" class="farman-tied-bundle">
+        <div class="farman-rod top-rod"></div>
+        <div class="farman-roll-body">
+          <div class="farman-seal-badge">রাজকীয় ফরমাননামা</div>
+        </div>
+        <div class="farman-rod bottom-rod"></div>
+
+        <!-- সুতার বাঁধন ও টান দেওয়ার মাথা -->
+        <div id="farman-cord-wrap" class="farman-cord-wrap" title="সুতার মাথা ধরে টান দিন">
+          <div class="farman-cord-band"></div>
+          <div id="farman-cord-pull" class="farman-cord-pull">
+            <span class="cord-knot"></span>
+            <span class="cord-tail"></span>
+            <span class="cord-hint">সুতার মাথা টান দিন 🧵</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- খুলে যাওয়া পুরনো লাল ফরমাননামা পৃষ্ঠা -->
+      <div id="farman-unrolled-sheet" class="farman-unrolled-sheet">
+        <div class="farman-sheet-roll top"></div>
+        <div class="farman-letter-paper">
+          <p class="farman-p">প্রিয় পাখি,</p>
+          <p class="farman-p">তোমাকে এখন আর পাখি নামে ডাকি না তোমার সামনে । পিছনে বা মনে মনে ঠিকই ডাকি । সামনে আবার ডাকবো যেদিন সে আপনাকে আমার করে দিবে । যাইহোক, আপনার জন্মদিনের আয়োজন আমি কখনই ভুলিনি । প্রত্যেকটা মাস আমাকে মনে করিয়ে দেয় ডিসেম্বরের ১ তারিখ আসার কথা । যত দিন ঘনিয়ে আসে সারাদিন তত প্লান বারতে থাকে কিভাবে দিনটাকে সুন্দর করা যায় । তোমার এই দিনটা কখনও ভালো যায়নি, আমি চেস্টা করে যাবো যেন অন্তত এই দিনটি তোমার সুন্দর যায় এবং যতদিন না বলবে আমার এই বছরের এই দিনটি সুন্দর হয়েছে ।খারাপ কিছু হয়নি এবছর । তার পরের বছরগুলোও সুন্দর করবো,এই দিনটা আমার কাছে সারা জিবনই স্পেশাল থাকবে ।</p>
+          <p class="farman-p">জান্নাতের ওই অশেষ জিবনে তোমাকে চাই🤞</p>
+          <p class="farman-p farman-love-line">❤ ভা লো বা সি ❤</p>
+          <p class="farman-p farman-author-line">"উন্মাদ"</p>
+        </div>
+        <div class="farman-sheet-roll bottom"></div>
+      </div>
+
+      <!-- নিচে শুধু সামনে চলো বাটন -->
+      <div class="farman-bottom-action">
+        <button id="btn-farman-go-next" class="btn-cholo-samne" type="button">সামনে চলো</button>
       </div>
     </div>
   </section>
+  
 
   <!-- ==================== PHOTO LIGHTBOX ZOOM MODAL ==================== -->
   <div id="photo-lightbox-modal" class="photo-lightbox-backdrop" role="dialog" aria-modal="true">
@@ -3183,14 +3473,95 @@
         showScreen(screenNextFinal);
       });
 
-      btnFinalBack.addEventListener("click", () => {
-        openClosingSection();
+     btnFoldersToNextPage.addEventListener("click", () => {
+        showHeartFoldersOverview();
+        resetFarmanPullState();
+        showScreen(screenNextFinal);
       });
 
-      btnRestartFromStart.addEventListener("click", () => {
-        showHeartFoldersOverview();
-        showScreen(screenCountdown);
-      });
+      const farmanTiedBundle = document.getElementById("farman-tied-bundle");
+      const farmanCordPull = document.getElementById("farman-cord-pull");
+      const farmanUnrolledSheet = document.getElementById("farman-unrolled-sheet");
+      const btnFarmanGoNext = document.getElementById("btn-farman-go-next");
+
+      let pullingCord = false;
+      let cordStartX = 0;
+      let cordStartY = 0;
+      let farmanOpened = false;
+
+      function openFarmanByPull() {
+        if (farmanOpened || !farmanTiedBundle || !farmanUnrolledSheet) return;
+        farmanOpened = true;
+        farmanTiedBundle.classList.add("untied");
+        farmanUnrolledSheet.classList.remove("open");
+        void farmanUnrolledSheet.offsetWidth;
+        farmanUnrolledSheet.classList.add("open");
+      }
+
+      function resetFarmanPullState() {
+        farmanOpened = false;
+        pullingCord = false;
+        if (farmanCordPull) {
+          farmanCordPull.style.transform = "translateY(-10%)";
+        }
+        if (farmanTiedBundle) {
+          farmanTiedBundle.classList.remove("untied");
+        }
+        if (farmanUnrolledSheet) {
+          farmanUnrolledSheet.classList.remove("open");
+        }
+      }
+
+      if (farmanCordPull) {
+        farmanCordPull.addEventListener("pointerdown", (e) => {
+          if (farmanOpened) return;
+          e.preventDefault();
+          pullingCord = true;
+          cordStartX = e.clientX;
+          cordStartY = e.clientY;
+          farmanCordPull.setPointerCapture(e.pointerId);
+        });
+
+        farmanCordPull.addEventListener("pointermove", (e) => {
+          if (!pullingCord || farmanOpened) return;
+          const dx = e.clientX - cordStartX;
+          const dy = Math.max(0, e.clientY - cordStartY);
+          const pullDist = Math.hypot(dx, dy);
+
+          farmanCordPull.style.transform = `translate(${Math.max(-20, Math.min(45, dx))}px, calc(-10% + ${Math.min(65, dy)}px))`;
+
+          if (pullDist >= 32) {
+            pullingCord = false;
+            openFarmanByPull();
+          }
+        });
+
+        function finishCordDrag(e) {
+          if (!pullingCord) return;
+          pullingCord = false;
+          if (farmanCordPull.hasPointerCapture(e.pointerId)) {
+            farmanCordPull.releasePointerCapture(e.pointerId);
+          }
+          if (!farmanOpened) {
+            farmanCordPull.style.transform = "translateY(-10%)";
+          }
+        }
+
+        farmanCordPull.addEventListener("pointerup", finishCordDrag);
+        farmanCordPull.addEventListener("pointercancel", finishCordDrag);
+      }
+
+      if (btnFarmanGoNext) {
+        btnFarmanGoNext.addEventListener("click", () => {
+          resetFarmanPullState();
+          showHeartFoldersOverview();
+          showScreen(screenCountdown);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
     })();
   </script>
 </body>
