@@ -2373,6 +2373,11 @@ const btnPreviewAction = document.getElementById("btn-preview");
         showScreen(screenClimax);
       }
 
+      function enterSurpriseClimax() {
+        resetClimaxState();
+        showScreen(screenClimax);
+      }
+
       function updateCountdown() {
         const now = Date.now();
         const diff = targetDate - now;
@@ -2383,19 +2388,12 @@ const btnPreviewAction = document.getElementById("btn-preview");
           setDigit(els.hours, "hours", "00");
           setDigit(els.mins, "mins", "00");
           setDigit(els.secs, "secs", "00");
-          if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
-
-          if (!countdownCompletedAutoEntered && screenCountdown.classList.contains("active")) {
-            countdownCompletedAutoEntered = true;
-            setTimeout(() => {
-              if (screenCountdown.classList.contains("active")) {
-                enterSurpriseClimax();
-              }
-            }, 900);
-          }
+          if (els.status) els.status.textContent = "🎉 বিশেষ দিন শুরু হয়ে গেছে! শুভ জন্মদিন নিহু! 🎉";
           return;
         }
-syncCountdownActionButton(false);
+
+        syncCountdownActionButton(false);
+
         const totalSecs = Math.floor(diff / 1000);
         const days = Math.floor(totalSecs / 86400);
         const hours = Math.floor((totalSecs % 86400) / 3600);
