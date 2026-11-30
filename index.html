@@ -2573,7 +2573,18 @@ const btnPreviewAction = document.getElementById("btn-preview");
       const letterBalloonsStage = document.getElementById("letter-balloons-stage");
       const letsForwardWrap = document.getElementById("lets-forward-wrap");
       const btnLetsForward = document.getElementById("btn-lets-forward");
+const letsForwardWrap = document.getElementById("lets-forward-wrap");
+      const btnLetsForward = document.getElementById("btn-lets-forward");
 
+      if (btnLetsForward) {
+        btnLetsForward.addEventListener("click", () => {
+          if (typeof screenLetter !== "undefined" && screenLetter) {
+            showScreen(screenLetter);
+          }
+        });
+      }
+
+      const climaxCanvas = document.getElementById("climax-canvas");
       const climaxCanvas = document.getElementById("climax-canvas");
       const climaxCtx = climaxCanvas.getContext("2d");
 
