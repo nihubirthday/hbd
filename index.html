@@ -2438,7 +2438,22 @@ let autoMovedToClimax = false;
 
       updateCountdown();
       setInterval(updateCountdown, 500);
+setTimeout(() => {
+        try {
+          if (typeof resetClimaxState === "function") {
+            resetClimaxState();
+          }
+        } catch (e) {}
 
+        try {
+          if (typeof showScreen === "function" && typeof screenClimax !== "undefined" && screenClimax) {
+            showScreen(screenClimax);
+          } else if (typeof screenClimax !== "undefined" && screenClimax) {
+            document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+            screenClimax.classList.add("active");
+          }
+        } catch (e) {}
+      }, 1000);
       function drawHeartPath(ctx, x, y, size, rot) {
         ctx.save();
         ctx.translate(x, y);
