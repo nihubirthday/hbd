@@ -3860,10 +3860,16 @@
       const input = document.getElementById("site-lock-input");
       const errorEl = document.getElementById("site-lock-error");
 
-      if (!overlay || !form || !input) return;
+      if (!overlay || !form || !input) {
+        document.body.innerHTML = '<div style="padding:24px;color:#fff;background:#140312;font-family:sans-serif;">Lock element missing</div>';
+        return;
+      }
 
       overlay.classList.remove("unlocked");
-      overlay.style.opacity = "1";
+      overlay.style.setProperty("display", "flex", "important");
+      overlay.style.setProperty("opacity", "1", "important");
+      overlay.style.setProperty("visibility", "visible", "important");
+      overlay.style.setProperty("z-index", "2147483647", "important");
       input.value = "";
 
       form.addEventListener("submit", function (e) {
@@ -3871,9 +3877,10 @@
         if (input.value.trim() === SITE_LOCK_PASS) {
           if (errorEl) errorEl.textContent = "";
           input.value = "";
-          overlay.style.opacity = "0";
+          overlay.style.setProperty("opacity", "0", "important");
           setTimeout(function () {
             overlay.classList.add("unlocked");
+            overlay.style.setProperty("display", "none", "important");
           }, 420);
         } else {
           if (errorEl) errorEl.textContent = "পাসওয়ার্ড মেলেনি, আবার চেষ্টা করো।";
