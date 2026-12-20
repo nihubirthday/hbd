@@ -57,27 +57,7 @@
       visibility: visible;
       pointer-events: auto;
     }
-<div id="site-lock-overlay" role="dialog" aria-modal="true" aria-label="লক স্ক্রিন">
-    <div class="lock-note-card">
-      <p class="lock-note-text">
-        সরি নিহু, এটাকে আমি লক করে রাখছি । সব কিছু ভুলে যেও আমাদের সৃতি । নতুন পৃথিবীতে বাঁচো, বাঁচার মতো বাঁচো । শাদি মোবারাক 😂
-      </p>
-      <div class="lock-note-author">- উন্মাদ</div>
 
-      <form id="site-lock-form" class="lock-input-row">
-        <input
-          id="site-lock-input"
-          class="lock-password-input"
-          type="password"
-          autocomplete="off"
-          placeholder="পাসওয়ার্ড দাও..."
-          required
-        />
-        <button type="submit" class="lock-unlock-btn">খোলো</button>
-      </form>
-      <div id="site-lock-error" class="lock-error-msg"></div>
-    </div>
-  </div>
     /* ==================== SCREEN 1: COUNTDOWN ==================== */
     #screen-countdown {
       display: flex;
@@ -488,59 +468,57 @@
       66% { transform: translate(6px, -6px) scale(0.96) rotate(8deg); }
     }
 
-#bow-rig {
-  position: fixed;
-  bottom: clamp(18px, 4vh, 42px);
-  left: clamp(18px, 4vw, 56px);
-  width: 150px;
-  height: 150px;
-  z-index: 9;
-  pointer-events: auto;
-  touch-action: none;
-  cursor: grab;
-  will-change: transform;
-}
+    #bow-rig {
+      position: fixed;
+      bottom: clamp(18px, 4vh, 42px);
+      left: clamp(18px, 4vw, 56px);
+      width: 150px;
+      height: 150px;
+      z-index: 9;
+      pointer-events: auto;
+      touch-action: none;
+      cursor: grab;
+      will-change: transform;
+    }
 
-#bow-rig:active {
-  cursor: grabbing;
-}
+    #bow-rig:active { cursor: grabbing; }
 
-#bow-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
+    #bow-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
 
-#flying-arrow-svg {
-  position: fixed;
-  width: 96px;
-  height: 28px;
-  z-index: 10;
-  pointer-events: none;
-  display: none;
-  transform-origin: center center;
-  will-change: transform, left, top;
-  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
-}
+    #flying-arrow-svg {
+      position: fixed;
+      width: 96px;
+      height: 28px;
+      z-index: 10;
+      pointer-events: none;
+      display: none;
+      transform-origin: center center;
+      will-change: transform, left, top;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.85));
+    }
 
-#rushing-heart {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  width: 140px;
-  height: 130px;
-  z-index: 15;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.18);
-  will-change: transform, opacity;
-  filter: drop-shadow(0 0 34px rgba(255, 215, 0, 0.85));
-}
+    #rushing-heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 140px;
+      height: 130px;
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.18);
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 34px rgba(255, 215, 0, 0.85));
+    }
 
-#rushing-heart.rush-active {
-  opacity: 1;
-  animation: rushTowardFront 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+    #rushing-heart.rush-active {
+      opacity: 1;
+      animation: rushTowardFront 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
     @keyframes rushTowardFront {
       0% {
@@ -862,9 +840,7 @@
       transition: opacity 0.35s ease;
     }
 
-    .envelope-wrap.open .envelope-heart-seal {
-      opacity: 0;
-    }
+    .envelope-wrap.open .envelope-heart-seal { opacity: 0; }
 
     .envelope-label {
       position: absolute;
@@ -978,9 +954,7 @@
       transition: transform 0.2s ease;
     }
 
-    .btn-cholo-samne:hover {
-      transform: translateY(-2px) scale(1.04);
-    }
+    .btn-cholo-samne:hover { transform: translateY(-2px) scale(1.04); }
 
     /* ==================== SCREEN 4 & SCREEN 6: CENTERED CHOICE SCREENS ==================== */
     #screen-choice,
@@ -1045,9 +1019,7 @@
       transition: transform 0.2s ease;
     }
 
-    .btn-choice-memory:hover {
-      transform: translateY(-2px) scale(1.03);
-    }
+    .btn-choice-memory:hover { transform: translateY(-2px) scale(1.03); }
 
     .btn-choice-skip {
       width: min(320px, 100%);
@@ -1173,9 +1145,7 @@
       transition: transform 0.18s ease;
     }
 
-    .btn-drive-watch:hover {
-      transform: scale(1.03);
-    }
+    .btn-drive-watch:hover { transform: scale(1.03); }
 
     .memories-footer-actions {
       width: min(920px, 95vw);
@@ -1329,9 +1299,7 @@
       filter: drop-shadow(0 12px 28px rgba(255, 215, 0, 0.65));
     }
 
-    .heart-shape-folder-btn:active {
-      transform: scale(0.95);
-    }
+    .heart-shape-folder-btn:active { transform: scale(0.95); }
 
     .heart-shape-folder-btn svg {
       position: absolute;
@@ -1400,9 +1368,7 @@
       padding: 16px;
     }
 
-    .photo-lightbox-backdrop.open {
-      display: flex;
-    }
+    .photo-lightbox-backdrop.open { display: flex; }
 
     .photo-lightbox-img {
       max-width: 92vw;
@@ -1420,33 +1386,7 @@
         width: 98vw;
       }
 
-      .curly-string-svg {
-        height: 26px;
-      }
-
-      #bow-rig {
-        width: 124px;
-        height: 124px;
-        bottom: 14px;
-        left: 12px;
-      }
-
-      #target-heart-box {
-        width: 84px;
-        height: 78px;
-        top: 64px;
-        right: 14px;
-      }
-
-      .paper-sheet {
-        padding: 18px 16px;
-        max-height: 72dvh;
-      }
-    }
-
-      .curly-string-svg {
-        height: 26px;
-      }
+      .curly-string-svg { height: 26px; }
 
       #bow-rig {
         width: 124px;
@@ -1582,9 +1522,7 @@
       user-select: none;
     }
 
-    .farman-cord-pull:active {
-      cursor: grabbing;
-    }
+    .farman-cord-pull:active { cursor: grabbing; }
 
     .cord-knot {
       width: 16px;
@@ -1639,19 +1577,11 @@
       animation: farmanUnrollAnim 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .farman-unrolled-sheet.open {
-      display: flex;
-    }
+    .farman-unrolled-sheet.open { display: flex; }
 
     @keyframes farmanUnrollAnim {
-      0% {
-        opacity: 0;
-        transform: scaleY(0.06);
-      }
-      100% {
-        opacity: 1;
-        transform: scaleY(1);
-      }
+      0% { opacity: 0; transform: scaleY(0.06); }
+      100% { opacity: 1; transform: scaleY(1); }
     }
 
     .farman-sheet-roll {
@@ -1697,7 +1627,8 @@
       justify-content: center;
       width: 100%;
     }
-/* ==================== GRAND FINALE: BALLOONS & TRANSPARENT GLASS ==================== */
+
+    /* ==================== GRAND FINALE: BALLOONS & TRANSPARENT GLASS ==================== */
     .finale-screen {
       position: fixed;
       inset: 0;
@@ -1779,15 +1710,9 @@
     }
 
     @keyframes balloonRise {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(-4deg);
-      }
-      50% {
-        transform: translate3d(var(--drift-x, 18px), -55vh, 0) rotate(5deg);
-      }
-      100% {
-        transform: translate3d(calc(var(--drift-x, 18px) * -0.6), -122vh, 0) rotate(-3deg);
-      }
+      0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+      50% { transform: translate3d(var(--drift-x, 18px), -55vh, 0) rotate(5deg); }
+      100% { transform: translate3d(calc(var(--drift-x, 18px) * -0.6), -122vh, 0) rotate(-3deg); }
     }
 
     .finale-wrapper {
@@ -1838,24 +1763,9 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
-    .glass-highlight {
-      font-weight: 700;
-      color: #fff2b8;
-    }
-
-    .glass-center {
-      text-align: center;
-      font-weight: 700;
-      color: #ffd6e7;
-      margin-top: 8px;
-    }
-
-    .glass-closing {
-      font-weight: 700;
-      color: #ffe3ec;
-      margin-bottom: 0;
-      margin-top: 10px;
-    }
+    .glass-highlight { font-weight: 700; color: #fff2b8; }
+    .glass-center { text-align: center; font-weight: 700; color: #ffd6e7; margin-top: 8px; }
+    .glass-closing { font-weight: 700; color: #ffe3ec; margin-bottom: 0; margin-top: 10px; }
 
     .finale-ending-block {
       display: flex;
@@ -1883,22 +1793,25 @@
       letter-spacing: 2px;
       text-shadow: 0 4px 18px rgba(255, 215, 0, 0.45);
     }
+
+    /* ==================== SITE LOCK OVERLAY ==================== */
     #site-lock-overlay {
       position: fixed;
       inset: 0;
       z-index: 99999;
-      display: flex;
+      display: flex !important;
       align-items: center;
       justify-content: center;
       padding: 20px;
       background: radial-gradient(circle at top, #360726 0%, #140312 65%, #090108 100%);
       backdrop-filter: blur(12px);
+      transition: opacity 0.45s ease;
     }
 
     #site-lock-overlay.unlocked {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.45s ease;
+      display: none !important;
     }
 
     .lock-note-card {
@@ -1965,6 +1878,28 @@
   </style>
 </head>
 <body>
+  <!-- ==================== SITE PASSWORD LOCK ==================== -->
+  <div id="site-lock-overlay" role="dialog" aria-modal="true" aria-label="লক স্ক্রিন">
+    <div class="lock-note-card">
+      <p class="lock-note-text">
+        সরি নিহু, এটাকে আমি লক করে রাখছি । সব কিছু ভুলে যেও আমাদের সৃতি । নতুন পৃথিবীতে বাঁচো, বাঁচার মতো বাঁচো । শাদি মোবারাক 😂
+      </p>
+      <div class="lock-note-author">- উন্মাদ</div>
+
+      <form id="site-lock-form" class="lock-input-row">
+        <input
+          id="site-lock-input"
+          class="lock-password-input"
+          type="password"
+          autocomplete="off"
+          placeholder="পাসওয়ার্ড দাও..."
+          required
+        />
+        <button type="submit" class="lock-unlock-btn">খোলো</button>
+      </form>
+      <div id="site-lock-error" class="lock-error-msg"></div>
+    </div>
+  </div>
 
   <!-- ==================== SCREEN 1: COUNTDOWN (SURPRISE MODE) ==================== -->
   <section id="screen-countdown" class="screen active">
@@ -2062,7 +1997,7 @@
     </div>
 
     <div class="bottom-action-bar">
-     <button id="btn-preview" class="btn-preview" type="button" style="display: none;">কাজ দেখি</button>
+      <button id="btn-preview" class="btn-preview" type="button" style="display: none;">কাজ দেখি</button>
     </div>
   </section>
 
@@ -2096,20 +2031,8 @@
 
       <div id="bow-rig" title="তীর পিছনে টেনে ছেড়ে দিন">
         <svg id="bow-svg" viewBox="0 0 150 150">
-          <path
-            id="bow-string"
-            d="M 32 22 L 32 128"
-            stroke="#fff3b0"
-            stroke-width="2.2"
-            fill="none"
-          />
-          <path
-            d="M 32 22 C 88 42, 88 108, 32 128"
-            stroke="#ffd700"
-            stroke-width="7"
-            stroke-linecap="round"
-            fill="none"
-          />
+          <path id="bow-string" d="M 32 22 L 32 128" stroke="#fff3b0" stroke-width="2.2" fill="none" />
+          <path d="M 32 22 C 88 42, 88 108, 32 128" stroke="#ffd700" stroke-width="7" stroke-linecap="round" fill="none" />
           <g id="bow-arrow-group">
             <line id="bow-arrow-shaft" x1="32" y1="75" x2="112" y2="75" stroke="#fff8dc" stroke-width="3.5" stroke-linecap="round" />
             <polygon id="bow-arrow-tip" points="122,75 106,68 109,75 106,82" fill="#ffd700" />
@@ -2266,7 +2189,6 @@
       <p class="memories-note">যেকোনো লাভ বাটনে চাপ দিলে সেই ফোল্ডারের ছবি ও ভিডিও দেখা যাবে</p>
     </div>
 
-    <!-- Overview: All 8 Heart-Shaped Folder Buttons with Titles Above Each Heart -->
     <div id="heart-folders-overview" style="width:100%; display:flex; flex-direction:column; align-items:center;">
       <div id="heart-folders-grid" class="heart-folders-grid"></div>
 
@@ -2276,7 +2198,6 @@
       </div>
     </div>
 
-    <!-- Folder Detail View: Only photos/media of selected folder + ONLY "পিছনে যাও" button at bottom -->
     <div id="heart-folder-detail-view" class="album-section-wrap" style="display:none;">
       <div class="our-memories-banner">
         <div id="active-folder-title" class="our-memories-banner-text"></div>
@@ -2290,9 +2211,8 @@
     </div>
   </section>
 
- <section id="screen-next-final" class="screen farman-screen">
+  <section id="screen-next-final" class="screen farman-screen">
     <div class="farman-stage">
-      <!-- সুতা দিয়ে বাঁধা অবস্থার রোল -->
       <div id="farman-tied-bundle" class="farman-tied-bundle">
         <div class="farman-rod top-rod"></div>
         <div class="farman-roll-body">
@@ -2300,7 +2220,6 @@
         </div>
         <div class="farman-rod bottom-rod"></div>
 
-        <!-- সুতার বাঁধন ও টান দেওয়ার মাথা -->
         <div id="farman-cord-wrap" class="farman-cord-wrap" title="সুতার মাথা ধরে টান দিন">
           <div class="farman-cord-band"></div>
           <div id="farman-cord-pull" class="farman-cord-pull">
@@ -2311,7 +2230,6 @@
         </div>
       </div>
 
-      <!-- খুলে যাওয়া পুরনো লাল ফরমাননামা পৃষ্ঠা -->
       <div id="farman-unrolled-sheet" class="farman-unrolled-sheet">
         <div class="farman-sheet-roll top"></div>
         <div class="farman-letter-paper">
@@ -2324,7 +2242,6 @@
         <div class="farman-sheet-roll bottom"></div>
       </div>
 
-<!-- নিচে শুধু সামনে চলো বাটন -->
       <div class="farman-bottom-action">
         <button id="btn-farman-go-next" class="btn-cholo-samne" type="button">সামনে চলো</button>
       </div>
@@ -2413,7 +2330,8 @@
           sc.scrollTop = 0;
         });
       }
-const btnPreviewAction = document.getElementById("btn-preview");
+
+      const btnPreviewAction = document.getElementById("btn-preview");
       const UNLOCK_TEXT = "শুরু করি চলোওওওওওওওও...";
 
       function syncCountdownActionButton(isUnlocked) {
@@ -2425,6 +2343,7 @@ const btnPreviewAction = document.getElementById("btn-preview");
           btnPreviewAction.style.display = "none";
         }
       }
+
       /* ---------------- 1. COUNTDOWN & HEART RAIN ---------------- */
       const targetDate = new Date(2026, 11, 1, 0, 0, 0, 0).getTime();
       const els = {
@@ -2475,7 +2394,8 @@ const btnPreviewAction = document.getElementById("btn-preview");
           }
           return;
         }
-syncCountdownActionButton(false);
+
+        syncCountdownActionButton(false);
         const totalSecs = Math.floor(diff / 1000);
         const days = Math.floor(totalSecs / 86400);
         const hours = Math.floor((totalSecs % 86400) / 3600);
@@ -2632,7 +2552,6 @@ syncCountdownActionButton(false);
       requestAnimationFrame(tickPacer);
 
       /* ---------------- 3. BOW CHALLENGE & GOLDEN FIREWORKS CLIMAX ---------------- */
-      const btnKajDekhi = document.getElementById("btn-kaj-dekhi");
       const challengeLayer = document.getElementById("challenge-layer");
       const challengeHint = document.getElementById("challenge-hint");
       const targetHeartBox = document.getElementById("target-heart-box");
@@ -3114,10 +3033,10 @@ syncCountdownActionButton(false);
       }
 
       if (btnPreviewAction) {
-  btnPreviewAction.addEventListener("click", () => {
-    enterSurpriseClimax();
-  });
-}
+        btnPreviewAction.addEventListener("click", () => {
+          enterSurpriseClimax();
+        });
+      }
 
       /* ---------------- 4. ENVELOPE -> UNFOLD PAPER -> HANDWRITING BANGLA ---------------- */
       const envelopeWrap = document.getElementById("envelope-wrap");
@@ -3534,7 +3453,6 @@ syncCountdownActionButton(false);
         "16fpBeYtVCwLyLnZJJTaHdfTPBRLjjg8h"
       ];
 
-      // All 8 memory albums as individual heart-shaped folders
       const MEMORY_HEART_FOLDERS = [
         {
           id: "kuakata",
@@ -3546,7 +3464,7 @@ syncCountdownActionButton(false);
           id: "rickshaw",
           title: "১৯/০৪/২০২৬- আমাদের রিক্সা ভ্রমন",
           photoIds: RICKSHAW_PHOTO_IDS,
-         videoIds: [
+          videoIds: [
             { title: "ভিডিও ১", fileId: "https://drive.google.com/file/d/1v_1PF5pLhNmHcu84RafF5ZHnDi3EaeYw/view?usp=sharing", src: "" },
             { title: "ভিডিও ২", fileId: "https://drive.google.com/file/d/1WBtGls2phn3-p6dTFecFAZNQOaqdGR4f/view?usp=drive_link", src: "" }
           ]
@@ -3612,8 +3530,6 @@ syncCountdownActionButton(false);
       const btnGoNextPage = document.getElementById("btn-go-next-page");
       const btnFoldersBackToClosing = document.getElementById("btn-folders-back-to-closing");
       const btnFoldersToNextPage = document.getElementById("btn-folders-to-next-page");
-      const btnFinalBack = document.getElementById("btn-final-back");
-      const btnRestartFromStart = document.getElementById("btn-restart-from-start");
 
       function renderOldMeVideos() {
         oldMeVideoListEl.innerHTML = "";
@@ -3641,7 +3557,6 @@ syncCountdownActionButton(false);
         }
       });
 
-      // Render folder gallery with no individual captions/notes under photos
       function renderFolderMediaGrid(containerEl, photoIds, altPrefix, videoIds = []) {
         containerEl.innerHTML = "";
         photoIds.forEach((rawId, index) => {
@@ -3683,9 +3598,7 @@ syncCountdownActionButton(false);
             ? { title: `ভিডিও ${vIdx + 1}`, fileId: vItem, src: "" }
             : { title: vItem.title || `ভিডিও ${vIdx + 1}`, fileId: vItem.fileId || "", src: vItem.src || "" };
 
-          containerEl.appendChild(
-            buildVideoCardElement(videoObj, videoObj.title)
-          );
+          containerEl.appendChild(buildVideoCardElement(videoObj, videoObj.title));
         });
       }
 
@@ -3802,8 +3715,7 @@ syncCountdownActionButton(false);
         openClosingSection();
       });
 
-
-     btnFoldersToNextPage.addEventListener("click", () => {
+      btnFoldersToNextPage.addEventListener("click", () => {
         showHeartFoldersOverview();
         resetFarmanPullState();
         showScreen(screenNextFinal);
@@ -3881,7 +3793,7 @@ syncCountdownActionButton(false);
         farmanCordPull.addEventListener("pointercancel", finishCordDrag);
       }
 
-     const screenGrandFinale = document.getElementById("screen-grand-finale");
+      const screenGrandFinale = document.getElementById("screen-grand-finale");
       if (screenGrandFinale && !allScreens.includes(screenGrandFinale)) {
         allScreens.push(screenGrandFinale);
       }
@@ -3937,6 +3849,37 @@ syncCountdownActionButton(false);
           showScreen(screenGrandFinale);
         });
       }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const SITE_LOCK_PASS = "sorrynihu01626";
+      const overlay = document.getElementById("site-lock-overlay");
+      const form = document.getElementById("site-lock-form");
+      const input = document.getElementById("site-lock-input");
+      const errorEl = document.getElementById("site-lock-error");
+
+      if (!overlay || !form || !input) return;
+
+      overlay.classList.remove("unlocked");
+      overlay.style.opacity = "1";
+      input.value = "";
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (input.value.trim() === SITE_LOCK_PASS) {
+          if (errorEl) errorEl.textContent = "";
+          input.value = "";
+          overlay.style.opacity = "0";
+          setTimeout(function () {
+            overlay.classList.add("unlocked");
+          }, 420);
+        } else {
+          if (errorEl) errorEl.textContent = "পাসওয়ার্ড মেলেনি, আবার চেষ্টা করো।";
+          input.select();
+        }
+      });
     })();
   </script>
 </body>
