@@ -57,7 +57,27 @@
       visibility: visible;
       pointer-events: auto;
     }
+<div id="site-lock-overlay" role="dialog" aria-modal="true" aria-label="লক স্ক্রিন">
+    <div class="lock-note-card">
+      <p class="lock-note-text">
+        সরি নিহু, এটাকে আমি লক করে রাখছি । সব কিছু ভুলে যেও আমাদের সৃতি । নতুন পৃথিবীতে বাঁচো, বাঁচার মতো বাঁচো । শাদি মোবারাক 😂
+      </p>
+      <div class="lock-note-author">- উন্মাদ</div>
 
+      <form id="site-lock-form" class="lock-input-row">
+        <input
+          id="site-lock-input"
+          class="lock-password-input"
+          type="password"
+          autocomplete="off"
+          placeholder="পাসওয়ার্ড দাও..."
+          required
+        />
+        <button type="submit" class="lock-unlock-btn">খোলো</button>
+      </form>
+      <div id="site-lock-error" class="lock-error-msg"></div>
+    </div>
+  </div>
     /* ==================== SCREEN 1: COUNTDOWN ==================== */
     #screen-countdown {
       display: flex;
@@ -1862,6 +1882,85 @@
       color: #fff3c4;
       letter-spacing: 2px;
       text-shadow: 0 4px 18px rgba(255, 215, 0, 0.45);
+    }
+    #site-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #360726 0%, #140312 65%, #090108 100%);
+      backdrop-filter: blur(12px);
+    }
+
+    #site-lock-overlay.unlocked {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .lock-note-card {
+      width: min(460px, 94vw);
+      padding: 28px 24px;
+      border-radius: 20px;
+      background: rgba(255, 248, 235, 0.08);
+      border: 1.5px solid rgba(255, 215, 160, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      color: #fff5f8;
+      font-family: 'Hind Siliguri', 'Fredoka', sans-serif;
+      text-align: center;
+    }
+
+    .lock-note-text {
+      font-size: clamp(1rem, 3.2vw, 1.18rem);
+      line-height: 1.85;
+      margin-bottom: 12px;
+      color: #ffe8f0;
+    }
+
+    .lock-note-author {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffd166;
+      margin-bottom: 20px;
+    }
+
+    .lock-input-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .lock-password-input {
+      flex: 1 1 210px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 4, 15, 0.72);
+      color: #fff;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .lock-unlock-btn {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff4d8d, #c9184a);
+      color: #fff;
+      font-weight: 700;
+      font-family: 'Hind Siliguri', sans-serif;
+      cursor: pointer;
+    }
+
+    .lock-error-msg {
+      min-height: 22px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #ff9ebb;
     }
   </style>
 </head>
